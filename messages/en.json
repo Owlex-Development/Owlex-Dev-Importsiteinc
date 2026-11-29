@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "title": "Alaraf Export — From Algeria to the World",
+    "description": "A B2B platform connecting Algerian exporters with buyers in Algeria and worldwide."
+  },
+  "nav": {
+    "categories": "Categories",
+    "network": "Network",
+    "why": "Why us",
+    "contact": "Contact",
+    "quote": "Request a Quote"
+  },
+  "hero": {
+    "eyebrow": "Algeria's export platform",
+    "title1": "From Algeria",
+    "title2": "to every market.",
+    "sub": "Find verified suppliers, compare offers and talk directly to Algerian exporters — locally and globally.",
+    "cta1": "Get Started",
+    "cta2": "Explore Categories",
+    "search": "Search a product or supplier…",
+    "searchBtn": "Search"
+  },
+  "stats": [
+    {
+      "v": "500+",
+      "l": "Verified Suppliers"
+    },
+    {
+      "v": "10K+",
+      "l": "Products"
+    },
+    {
+      "v": "40+",
+      "l": "Countries"
+    },
+    {
+      "v": "24/7",
+      "l": "Support"
+    }
+  ],
+  "categories": {
+    "eyebrow": "Categories",
+    "title": "Algerian goods, world-class quality",
+    "viewAll": "View all",
+    "more": "Explore",
+    "items": [
+      {
+        "n": "Dates",
+        "d": "Deglet Nour and premium Saharan varieties."
+      },
+      {
+        "n": "Olive Oil",
+        "d": "Extra virgin oils from Kabylie and Tébessa."
+      },
+      {
+        "n": "Food Products",
+        "d": "Canned goods, spices and processed foods."
+      },
+      {
+        "n": "Crafts & Leather",
+        "d": "Authentic traditional craftsmanship."
+      },
+      {
+        "n": "Building Materials",
+        "d": "Cement, ceramics and industrial materials."
+      },
+      {
+        "n": "Energy & Chemicals",
+        "d": "Industrial products and derivatives."
+      }
+    ]
+  },
+  "network": {
+    "eyebrow": "Our network",
+    "title": "Connected across every trade route.",
+    "sub": "From the ports of Algiers, Oran and Annaba to Europe, Africa, the Gulf and Asia.",
+    "stats": [
+      {
+        "v": "40+",
+        "l": "Countries"
+      },
+      {
+        "v": "12+",
+        "l": "Ports"
+      },
+      {
+        "v": "24/7",
+        "l": "Operations"
+      }
+    ]
+  },
+  "why": {
+    "title": "Why Alaraf Export?",
+    "items": [
+      {
+        "t": "Verified suppliers",
+        "d": "Trade registry and quality checked up front."
+      },
+      {
+        "t": "Fast quotes",
+        "d": "One request, multiple offers."
+      },
+      {
+        "t": "Direct messaging",
+        "d": "Real-time buyer–supplier chat."
+      },
+      {
+        "t": "Logistics support",
+        "d": "Freight, customs and shipment tracking."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to export or source?",
+    "sub": "Join as a supplier or request a quote today.",
+    "a": "Become a supplier",
+    "b": "Request a quote"
+  },
+  "contact": {
+    "eyebrow": "Get in touch",
+    "title": "We're here to help",
+    "name": "Name",
+    "email": "Email",
+    "company": "Company",
+    "phone": "Phone",
+    "msg": "Message",
+    "send": "Send message",
+    "info": "Contact information",
+    "address": "Algiers, Algeria"
+  },
+  "footer": {
+    "tag": "Algeria's B2B export platform.",
+    "nav": "Navigation",
+    "legal": "© 2026 Alaraf Export. All rights reserved."
+  }
+}

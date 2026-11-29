@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "title": "Alaraf Export — De l'Algérie vers le monde",
+    "description": "Plateforme B2B reliant les exportateurs algériens aux acheteurs en Algérie et à l'international."
+  },
+  "nav": {
+    "categories": "Catégories",
+    "network": "Réseau",
+    "why": "Pourquoi nous",
+    "contact": "Contact",
+    "quote": "Demander un devis"
+  },
+  "hero": {
+    "eyebrow": "La plateforme d'export algérienne",
+    "title1": "De l'Algérie",
+    "title2": "vers tous les marchés.",
+    "sub": "Trouvez des fournisseurs vérifiés, comparez les offres et échangez directement avec les exportateurs algériens — localement et à l'international.",
+    "cta1": "Commencer",
+    "cta2": "Explorer les catégories",
+    "search": "Rechercher un produit ou fournisseur…",
+    "searchBtn": "Rechercher"
+  },
+  "stats": [
+    {
+      "v": "500+",
+      "l": "Fournisseurs vérifiés"
+    },
+    {
+      "v": "10K+",
+      "l": "Produits"
+    },
+    {
+      "v": "40+",
+      "l": "Pays"
+    },
+    {
+      "v": "24/7",
+      "l": "Support"
+    }
+  ],
+  "categories": {
+    "eyebrow": "Catégories",
+    "title": "Produits algériens, qualité mondiale",
+    "viewAll": "Tout voir",
+    "more": "Découvrir",
+    "items": [
+      {
+        "n": "Dattes",
+        "d": "Deglet Nour et variétés premium du Sud."
+      },
+      {
+        "n": "Huile d'olive",
+        "d": "Huiles vierges extra de Kabylie et Tébessa."
+      },
+      {
+        "n": "Agroalimentaire",
+        "d": "Conserves, épices et produits transformés."
+      },
+      {
+        "n": "Artisanat & cuir",
+        "d": "Savoir-faire traditionnel authentique."
+      },
+      {
+        "n": "Matériaux de construction",
+        "d": "Ciment, céramique et matériaux industriels."
+      },
+      {
+        "n": "Énergie & chimie",
+        "d": "Produits industriels et dérivés."
+      }
+    ]
+  },
+  "network": {
+    "eyebrow": "Notre réseau",
+    "title": "Connectés à chaque route commerciale.",
+    "sub": "Des ports d'Alger, Oran et Annaba vers l'Europe, l'Afrique, le Golfe et l'Asie.",
+    "stats": [
+      {
+        "v": "40+",
+        "l": "Pays"
+      },
+      {
+        "v": "12+",
+        "l": "Ports"
+      },
+      {
+        "v": "24/7",
+        "l": "Opérations"
+      }
+    ]
+  },
+  "why": {
+    "title": "Pourquoi Alaraf Export ?",
+    "items": [
+      {
+        "t": "Fournisseurs vérifiés",
+        "d": "Registre de commerce et qualité contrôlés."
+      },
+      {
+        "t": "Devis rapides",
+        "d": "Une demande, plusieurs offres."
+      },
+      {
+        "t": "Contact direct",
+        "d": "Messagerie acheteur–fournisseur."
+      },
+      {
+        "t": "Appui logistique",
+        "d": "Transport, douane et suivi des expéditions."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Prêt à exporter ou acheter ?",
+    "sub": "Rejoignez-nous comme fournisseur ou demandez un devis.",
+    "a": "Devenir fournisseur",
+    "b": "Demander un devis"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Nous sommes là pour vous aider",
+    "name": "Nom",
+    "email": "E-mail",
+    "company": "Société",
+    "phone": "Téléphone",
+    "msg": "Message",
+    "send": "Envoyer",
+    "info": "Coordonnées",
+    "address": "Alger, Algérie"
+  },
+  "footer": {
+    "tag": "La plateforme B2B d'export algérienne.",
+    "nav": "Navigation",
+    "legal": "© 2026 Alaraf Export. Tous droits réservés."
+  }
+}
