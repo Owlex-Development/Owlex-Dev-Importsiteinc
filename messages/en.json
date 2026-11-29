@@ -1,56 +1,57 @@
 {
   "meta": {
-    "title": "Alaraf Export — From Algeria to the World",
-    "description": "A B2B platform connecting Algerian exporters with buyers in Algeria and worldwide."
+    "title": "Alaraf Export — Moving Algeria's exports to Africa",
+    "description": "A logistics carrier moving Algerian exports to Tunisia, Libya, Niger, Mali and Mauritania, with a supplier–buyer marketplace."
   },
   "nav": {
-    "categories": "Categories",
+    "categories": "Marketplace",
     "network": "Network",
     "why": "Why us",
     "contact": "Contact",
-    "quote": "Request a Quote"
+    "quote": "Request a Quote",
+    "services": "Services"
   },
   "hero": {
-    "eyebrow": "Algeria's export platform",
-    "title1": "From Algeria",
-    "title2": "to every market.",
-    "sub": "Find verified suppliers, compare offers and talk directly to Algerian exporters — locally and globally.",
-    "cta1": "Get Started",
-    "cta2": "Explore Categories",
+    "eyebrow": "Transport & export from Algeria",
+    "title1": "We move your exports",
+    "title2": "into the heart of Africa.",
+    "sub": "Road, sea and air freight plus customs clearance to Tunisia, Libya, Niger, Mali and Mauritania — with a marketplace linking you to Algerian suppliers.",
+    "cta1": "Request a Quote",
+    "cta2": "Explore Services",
     "form": {
-      "title": "Request a quote",
-      "sub": "Tell us what you need and get supplier offers within 24 hours.",
-      "product": "Product",
-      "productPh": "e.g. Deglet Nour dates",
+      "title": "Request a freight quote",
+      "sub": "Describe your cargo and get an offer within 24 hours.",
+      "product": "Cargo type",
+      "productPh": "e.g. Dates, building materials",
       "destination": "Destination country",
-      "destinationPh": "e.g. France",
-      "details": "Quantity & details",
-      "detailsPh": "Quantity, packaging, deadline",
+      "destinationPh": "e.g. Niger",
+      "details": "Weight & volume",
+      "detailsPh": "e.g. 12 t, 2 containers",
       "submit": "Send request",
       "note": "Your data is protected and used only to prepare offers."
     }
   },
   "stats": [
     {
+      "v": "5",
+      "l": "African destinations"
+    },
+    {
       "v": "500+",
-      "l": "Verified Suppliers"
+      "l": "Verified suppliers"
     },
     {
       "v": "10K+",
       "l": "Products"
     },
     {
-      "v": "40+",
-      "l": "Countries"
-    },
-    {
       "v": "24/7",
-      "l": "Support"
+      "l": "Shipment tracking"
     }
   ],
   "categories": {
-    "eyebrow": "Categories",
-    "title": "Algerian goods",
+    "eyebrow": "Marketplace",
+    "title": "The marketplace of",
     "viewAll": "View all",
     "more": "Explore",
     "items": [
@@ -79,51 +80,44 @@
         "d": "Industrial products and derivatives."
       }
     ],
-    "muted": "world-class quality",
-    "desc": "We connect you with verified exporters across every sector — from dates and olive oil to materials and energy."
+    "muted": "Algerian suppliers",
+    "desc": "Discover products from verified manufacturers and request a quote with freight in one step."
   },
   "network": {
-    "eyebrow": "Our network",
-    "title": "Connected across",
-    "sub": "From the ports of Algiers, Oran and Annaba to Europe, Africa, the Gulf and Asia.",
-    "stats": [
-      {
-        "v": "40+",
-        "l": "Countries"
-      },
-      {
-        "v": "12+",
-        "l": "Ports"
-      },
-      {
-        "v": "24/7",
-        "l": "Operations"
-      }
-    ],
-    "muted": "every trade route."
+    "eyebrow": "Destinations",
+    "title": "Reaching our",
+    "sub": "Regular freight lines from Algeria to five neighbouring countries.",
+    "muted": "African neighbours.",
+    "countries": [
+      "Tunisia",
+      "Libya",
+      "Niger",
+      "Mali",
+      "Mauritania"
+    ]
   },
   "why": {
-    "title": "Trust",
+    "title": "Reliable transport",
     "items": [
       {
+        "t": "Reliable freight",
+        "d": "Clear schedules, followed through to delivery."
+      },
+      {
+        "t": "Customs clearance",
+        "d": "We handle documents and border procedures."
+      },
+      {
+        "t": "Shipment tracking",
+        "d": "Know where your cargo is, anytime."
+      },
+      {
         "t": "Verified suppliers",
-        "d": "Trade registry and quality checked up front."
-      },
-      {
-        "t": "Fast quotes",
-        "d": "One request, multiple offers."
-      },
-      {
-        "t": "Direct messaging",
-        "d": "Real-time buyer–supplier chat."
-      },
-      {
-        "t": "Logistics support",
-        "d": "Freight, customs and shipment tracking."
+        "d": "Trade registry and quality checked."
       }
     ],
     "eyebrow": "Why us",
-    "muted": "in every deal."
+    "muted": "and safe deals."
   },
   "cta": {
     "title": "Ready to export",
@@ -149,5 +143,30 @@
     "tag": "Algeria's B2B export platform.",
     "nav": "Navigation",
     "legal": "© 2026 Alaraf Export. All rights reserved."
+  },
+  "services": {
+    "eyebrow": "Our services",
+    "title": "Transport solutions",
+    "muted": "built for your trade",
+    "desc": "Factory door to buyer door: freight, customs and tracking in one place.",
+    "more": "Learn more",
+    "items": [
+      {
+        "n": "Road freight",
+        "d": "Trucks to Tunisia, Libya, Niger, Mali and Mauritania."
+      },
+      {
+        "n": "Sea freight",
+        "d": "Containers via Algiers, Oran and Annaba ports."
+      },
+      {
+        "n": "Air freight",
+        "d": "Fast cargo for urgent and sensitive goods."
+      },
+      {
+        "n": "Customs clearance",
+        "d": "Export documents and customs, simplified."
+      }
+    ]
   }
 }

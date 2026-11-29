@@ -1,36 +1,41 @@
 {
   "meta": {
-    "title": "Alaraf Export — De l'Algérie vers le monde",
-    "description": "Plateforme B2B reliant les exportateurs algériens aux acheteurs en Algérie et à l'international."
+    "title": "Alaraf Export — Transport des exportations algériennes vers l'Afrique",
+    "description": "Transporteur logistique acheminant les exportations algériennes vers la Tunisie, la Libye, le Niger, le Mali et la Mauritanie, avec une plateforme fournisseurs–acheteurs."
   },
   "nav": {
-    "categories": "Catégories",
+    "categories": "Plateforme",
     "network": "Réseau",
     "why": "Pourquoi nous",
     "contact": "Contact",
-    "quote": "Demander un devis"
+    "quote": "Demander un devis",
+    "services": "Services"
   },
   "hero": {
-    "eyebrow": "La plateforme d'export algérienne",
-    "title1": "De l'Algérie",
-    "title2": "vers tous les marchés.",
-    "sub": "Trouvez des fournisseurs vérifiés, comparez les offres et échangez directement avec les exportateurs algériens — localement et à l'international.",
-    "cta1": "Commencer",
-    "cta2": "Explorer les catégories",
+    "eyebrow": "Transport & export depuis l'Algérie",
+    "title1": "Nous transportons vos exports",
+    "title2": "au cœur de l'Afrique.",
+    "sub": "Transport routier, maritime, aérien et dédouanement vers la Tunisie, la Libye, le Niger, le Mali et la Mauritanie, avec une plateforme reliée aux fournisseurs algériens.",
+    "cta1": "Demander un devis",
+    "cta2": "Découvrir les services",
     "form": {
-      "title": "Demander un devis",
-      "sub": "Dites-nous ce qu'il vous faut, nous revenons avec des offres sous 24 h.",
-      "product": "Produit",
-      "productPh": "ex. Dattes Deglet Nour",
+      "title": "Demander un devis transport",
+      "sub": "Décrivez votre marchandise, offre sous 24 h.",
+      "product": "Type de marchandise",
+      "productPh": "ex. Dattes, matériaux",
       "destination": "Pays de destination",
-      "destinationPh": "ex. France",
-      "details": "Quantité et détails",
-      "detailsPh": "Quantité, emballage, délai",
+      "destinationPh": "ex. Niger",
+      "details": "Poids et volume",
+      "detailsPh": "ex. 12 t, 2 conteneurs",
       "submit": "Envoyer la demande",
       "note": "Vos données sont protégées et servent uniquement aux offres."
     }
   },
   "stats": [
+    {
+      "v": "5",
+      "l": "Destinations africaines"
+    },
     {
       "v": "500+",
       "l": "Fournisseurs vérifiés"
@@ -40,17 +45,13 @@
       "l": "Produits"
     },
     {
-      "v": "40+",
-      "l": "Pays"
-    },
-    {
       "v": "24/7",
-      "l": "Support"
+      "l": "Suivi des envois"
     }
   ],
   "categories": {
-    "eyebrow": "Catégories",
-    "title": "Produits algériens",
+    "eyebrow": "Plateforme",
+    "title": "La place de marché",
     "viewAll": "Tout voir",
     "more": "Découvrir",
     "items": [
@@ -79,51 +80,44 @@
         "d": "Produits industriels et dérivés."
       }
     ],
-    "muted": "qualité mondiale",
-    "desc": "Nous vous connectons à des exportateurs vérifiés — des dattes et huiles d'olive aux matériaux et à l'énergie."
+    "muted": "des fournisseurs algériens",
+    "desc": "Découvrez des produits de fabricants vérifiés et demandez un devis avec transport en une étape."
   },
   "network": {
-    "eyebrow": "Notre réseau",
-    "title": "Connectés à chaque",
-    "sub": "Des ports d'Alger, Oran et Annaba vers l'Europe, l'Afrique, le Golfe et l'Asie.",
-    "stats": [
-      {
-        "v": "40+",
-        "l": "Pays"
-      },
-      {
-        "v": "12+",
-        "l": "Ports"
-      },
-      {
-        "v": "24/7",
-        "l": "Opérations"
-      }
-    ],
-    "muted": "route commerciale."
+    "eyebrow": "Destinations",
+    "title": "Nous desservons",
+    "sub": "Lignes régulières de l'Algérie vers cinq pays voisins.",
+    "muted": "nos voisins africains.",
+    "countries": [
+      "Tunisie",
+      "Libye",
+      "Niger",
+      "Mali",
+      "Mauritanie"
+    ]
   },
   "why": {
-    "title": "Confiance",
+    "title": "Transport fiable",
     "items": [
       {
+        "t": "Transport fiable",
+        "d": "Délais clairs, suivi jusqu'à la livraison."
+      },
+      {
+        "t": "Dédouanement",
+        "d": "Nous gérons documents et formalités."
+      },
+      {
+        "t": "Suivi des envois",
+        "d": "Sachez où est votre marchandise."
+      },
+      {
         "t": "Fournisseurs vérifiés",
-        "d": "Registre de commerce et qualité contrôlés."
-      },
-      {
-        "t": "Devis rapides",
-        "d": "Une demande, plusieurs offres."
-      },
-      {
-        "t": "Contact direct",
-        "d": "Messagerie acheteur–fournisseur."
-      },
-      {
-        "t": "Appui logistique",
-        "d": "Transport, douane et suivi des expéditions."
+        "d": "Registre et qualité contrôlés."
       }
     ],
     "eyebrow": "Pourquoi nous",
-    "muted": "à chaque accord."
+    "muted": "et accords sûrs."
   },
   "cta": {
     "title": "Prêt à exporter",
@@ -149,5 +143,30 @@
     "tag": "La plateforme B2B d'export algérienne.",
     "nav": "Navigation",
     "legal": "© 2026 Alaraf Export. Tous droits réservés."
+  },
+  "services": {
+    "eyebrow": "Nos services",
+    "title": "Des solutions de transport",
+    "muted": "pour votre commerce",
+    "desc": "De l'usine à l'acheteur : transport, dédouanement et suivi au même endroit.",
+    "more": "En savoir plus",
+    "items": [
+      {
+        "n": "Transport routier",
+        "d": "Camions vers Tunisie, Libye, Niger, Mali, Mauritanie."
+      },
+      {
+        "n": "Transport maritime",
+        "d": "Conteneurs via Alger, Oran et Annaba."
+      },
+      {
+        "n": "Transport aérien",
+        "d": "Fret rapide pour marchandises urgentes."
+      },
+      {
+        "n": "Dédouanement",
+        "d": "Documents d'export et douane sans tracas."
+      }
+    ]
   }
 }

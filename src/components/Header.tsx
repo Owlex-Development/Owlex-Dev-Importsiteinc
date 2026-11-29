@@ -9,7 +9,7 @@ const labels: Record<string, string> = { ar: "العربية", fr: "FR", en: "EN
 export function Header() {
   const t = useTranslations("nav");
   const locale = useLocale();
-  const links = [["#categories", t("categories")], ["#network", t("network")], ["#why", t("why")], ["#contact", t("contact")]];
+  const links = [["#services", t("services")], ["#network", t("network")], ["#categories", t("categories")], ["#why", t("why")], ["#contact", t("contact")]];
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-4">

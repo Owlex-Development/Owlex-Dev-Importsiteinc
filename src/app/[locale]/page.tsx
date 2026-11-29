@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Stats } from "@/components/Stats";
+import { Services } from "@/components/Services";
 import { Categories } from "@/components/Categories";
 import { Network } from "@/components/Network";
 import { Why } from "@/components/Why";
@@ -16,7 +17,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <Header />
       <main>
-        <Hero /><Stats /><Categories /><Network /><Why /><Cta /><Contact />
+        <Hero /><Stats /><Services /><Network /><Categories /><Why /><Cta /><Contact />
       </main>
       <Footer />
     </>
