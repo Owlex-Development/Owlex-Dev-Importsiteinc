@@ -1,13 +1,13 @@
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { Search, ArrowRight } from "lucide-react";
 
 export function Hero() {
   const t = useTranslations("hero");
   return (
     <section className="relative overflow-hidden bg-navy-950 text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,#1b4478_0%,transparent_60%),linear-gradient(180deg,#0b1f3a,#060f1f)]" aria-hidden="true" />
-      <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]" aria-hidden="true" />
-      {/* TODO: replace with hero photo (container ship / port) in /public/images */}
+      <Image src="/images/hero.webp" alt="" fill priority sizes="100vw" className="object-cover rtl:-scale-x-100" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/65 to-navy-950/10 rtl:bg-gradient-to-l" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-36">
         <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">
           <span className="h-px w-8 bg-brand-red" />{t("eyebrow")}

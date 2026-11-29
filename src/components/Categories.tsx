@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Palmtree, Droplets, Wheat, Hammer, Building2, FlaskConical, ArrowRight } from "lucide-react";
 
+const photos: (string | undefined)[] = ["dates", "olive-oil"];
 const icons = [Palmtree, Droplets, Wheat, Hammer, Building2, FlaskConical];
 
 export function Categories() {
@@ -15,7 +17,11 @@ export function Categories() {
           {items.map((c, i) => {
             const Icon = icons[i];
             return (
-              <a key={c.n} href="#contact" className="group rounded-xl border border-navy-900/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-brand-red/40 hover:shadow-xl">
+              <a key={c.n} href="#contact" className="group overflow-hidden rounded-xl border border-navy-900/10 bg-white shadow-sm transition hover:-translate-y-1 hover:border-brand-red/40 hover:shadow-xl">
+                {photos[i] && (
+                  <Image src={`/images/${photos[i]}.webp`} alt={c.n} width={1000} height={750} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-[4/3] w-full object-cover" />
+                )}
+                <div className="p-6">
                 <span className="grid size-12 place-items-center rounded-lg bg-navy-900 text-white transition-colors group-hover:bg-brand-red">
                   <Icon className="size-6" aria-hidden="true" />
                 </span>
@@ -24,6 +30,7 @@ export function Categories() {
                 <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-red">
                   {t("more")} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
                 </span>
+                </div>
               </a>
             );
           })}
