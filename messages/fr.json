@@ -17,8 +17,18 @@
     "sub": "Trouvez des fournisseurs vérifiés, comparez les offres et échangez directement avec les exportateurs algériens — localement et à l'international.",
     "cta1": "Commencer",
     "cta2": "Explorer les catégories",
-    "search": "Rechercher un produit ou fournisseur…",
-    "searchBtn": "Rechercher"
+    "form": {
+      "title": "Demander un devis",
+      "sub": "Dites-nous ce qu'il vous faut, nous revenons avec des offres sous 24 h.",
+      "product": "Produit",
+      "productPh": "ex. Dattes Deglet Nour",
+      "destination": "Pays de destination",
+      "destinationPh": "ex. France",
+      "details": "Quantité et détails",
+      "detailsPh": "Quantité, emballage, délai",
+      "submit": "Envoyer la demande",
+      "note": "Vos données sont protégées et servent uniquement aux offres."
+    }
   },
   "stats": [
     {
@@ -40,7 +50,7 @@
   ],
   "categories": {
     "eyebrow": "Catégories",
-    "title": "Produits algériens, qualité mondiale",
+    "title": "Produits algériens",
     "viewAll": "Tout voir",
     "more": "Découvrir",
     "items": [
@@ -68,11 +78,13 @@
         "n": "Énergie & chimie",
         "d": "Produits industriels et dérivés."
       }
-    ]
+    ],
+    "muted": "qualité mondiale",
+    "desc": "Nous vous connectons à des exportateurs vérifiés — des dattes et huiles d'olive aux matériaux et à l'énergie."
   },
   "network": {
     "eyebrow": "Notre réseau",
-    "title": "Connectés à chaque route commerciale.",
+    "title": "Connectés à chaque",
     "sub": "Des ports d'Alger, Oran et Annaba vers l'Europe, l'Afrique, le Golfe et l'Asie.",
     "stats": [
       {
@@ -87,10 +99,11 @@
         "v": "24/7",
         "l": "Opérations"
       }
-    ]
+    ],
+    "muted": "route commerciale."
   },
   "why": {
-    "title": "Pourquoi Alaraf Export ?",
+    "title": "Confiance",
     "items": [
       {
         "t": "Fournisseurs vérifiés",
@@ -108,17 +121,20 @@
         "t": "Appui logistique",
         "d": "Transport, douane et suivi des expéditions."
       }
-    ]
+    ],
+    "eyebrow": "Pourquoi nous",
+    "muted": "à chaque accord."
   },
   "cta": {
-    "title": "Prêt à exporter ou acheter ?",
+    "title": "Prêt à exporter",
     "sub": "Rejoignez-nous comme fournisseur ou demandez un devis.",
     "a": "Devenir fournisseur",
-    "b": "Demander un devis"
+    "b": "Demander un devis",
+    "muted": "ou acheter ?"
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Nous sommes là pour vous aider",
+    "title": "Nous sommes là",
     "name": "Nom",
     "email": "E-mail",
     "company": "Société",
@@ -126,7 +142,8 @@
     "msg": "Message",
     "send": "Envoyer",
     "info": "Coordonnées",
-    "address": "Alger, Algérie"
+    "address": "Alger, Algérie",
+    "muted": "pour vous aider"
   },
   "footer": {
     "tag": "La plateforme B2B d'export algérienne.",

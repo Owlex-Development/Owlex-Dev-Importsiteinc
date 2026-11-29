@@ -17,8 +17,18 @@
     "sub": "Find verified suppliers, compare offers and talk directly to Algerian exporters — locally and globally.",
     "cta1": "Get Started",
     "cta2": "Explore Categories",
-    "search": "Search a product or supplier…",
-    "searchBtn": "Search"
+    "form": {
+      "title": "Request a quote",
+      "sub": "Tell us what you need and get supplier offers within 24 hours.",
+      "product": "Product",
+      "productPh": "e.g. Deglet Nour dates",
+      "destination": "Destination country",
+      "destinationPh": "e.g. France",
+      "details": "Quantity & details",
+      "detailsPh": "Quantity, packaging, deadline",
+      "submit": "Send request",
+      "note": "Your data is protected and used only to prepare offers."
+    }
   },
   "stats": [
     {
@@ -40,7 +50,7 @@
   ],
   "categories": {
     "eyebrow": "Categories",
-    "title": "Algerian goods, world-class quality",
+    "title": "Algerian goods",
     "viewAll": "View all",
     "more": "Explore",
     "items": [
@@ -68,11 +78,13 @@
         "n": "Energy & Chemicals",
         "d": "Industrial products and derivatives."
       }
-    ]
+    ],
+    "muted": "world-class quality",
+    "desc": "We connect you with verified exporters across every sector — from dates and olive oil to materials and energy."
   },
   "network": {
     "eyebrow": "Our network",
-    "title": "Connected across every trade route.",
+    "title": "Connected across",
     "sub": "From the ports of Algiers, Oran and Annaba to Europe, Africa, the Gulf and Asia.",
     "stats": [
       {
@@ -87,10 +99,11 @@
         "v": "24/7",
         "l": "Operations"
       }
-    ]
+    ],
+    "muted": "every trade route."
   },
   "why": {
-    "title": "Why Alaraf Export?",
+    "title": "Trust",
     "items": [
       {
         "t": "Verified suppliers",
@@ -108,17 +121,20 @@
         "t": "Logistics support",
         "d": "Freight, customs and shipment tracking."
       }
-    ]
+    ],
+    "eyebrow": "Why us",
+    "muted": "in every deal."
   },
   "cta": {
-    "title": "Ready to export or source?",
+    "title": "Ready to export",
     "sub": "Join as a supplier or request a quote today.",
     "a": "Become a supplier",
-    "b": "Request a quote"
+    "b": "Request a quote",
+    "muted": "or source?"
   },
   "contact": {
     "eyebrow": "Get in touch",
-    "title": "We're here to help",
+    "title": "We're here",
     "name": "Name",
     "email": "Email",
     "company": "Company",
@@ -126,7 +142,8 @@
     "msg": "Message",
     "send": "Send message",
     "info": "Contact information",
-    "address": "Algiers, Algeria"
+    "address": "Algiers, Algeria",
+    "muted": "to help you"
   },
   "footer": {
     "tag": "Algeria's B2B export platform.",

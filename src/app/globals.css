@@ -2,22 +2,51 @@
 @import "@fontsource-variable/cairo";
 @import "tailwindcss";
 
+/* ========== Alaraf Export — Design Tokens ========== */
 @theme inline {
+  /* Color */
+  --color-ink: #0b1f3a;
   --color-navy-950: #060f1f;
   --color-navy-900: #0b1f3a;
   --color-navy-800: #12315a;
   --color-navy-700: #1b4478;
-  --color-brand-red: #d62839;
-  --color-brand-red-dark: #b81e2d;
-  --color-surface: #f5f7fb;
-  --color-ink: #0b1f3a;
+  --color-accent: #d62839;
+  --color-accent-dark: #b81e2d;
+  --color-paper: #f5f4f1;
+  --color-muted: #66758a;
+  --color-line: rgb(11 31 58 / 0.12);
+
+  /* Radius */
+  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+
+  /* Shadow */
+  --shadow-card: 0 1px 2px rgb(11 31 58 / 0.06), 0 8px 24px rgb(11 31 58 / 0.08);
+  --shadow-float: 0 24px 60px rgb(6 15 31 / 0.35);
+
   --font-sans: "Inter Variable", "Cairo Variable", system-ui, sans-serif;
 }
-
 html[lang="ar"] { --font-sans: "Cairo Variable", "Inter Variable", system-ui, sans-serif; }
 
 body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; }
+html { scroll-behavior: smooth; }
+
+/* ========== Typography scale ========== */
+@utility type-display {
+  font-weight: 900; line-height: 0.95; letter-spacing: -0.025em; text-transform: uppercase;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+}
+@utility type-title {
+  font-weight: 900; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+}
+@utility type-eyebrow {
+  font-weight: 600; font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase;
+}
+/* Arabic: no tracking/uppercase (breaks letter joining), taller lines */
+html[lang="ar"] .type-display, html[lang="ar"] .type-title { letter-spacing: 0; line-height: 1.2; text-transform: none; }
+html[lang="ar"] .type-eyebrow { letter-spacing: 0; text-transform: none; font-size: 0.875rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

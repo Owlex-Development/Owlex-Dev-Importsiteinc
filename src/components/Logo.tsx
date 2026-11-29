@@ -6,7 +6,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <path d="M8 23 16 8l8 15h-4l-4-8-4 8H8Z" fill="#fff" />
       </svg>
       <span className={light ? "text-white" : "text-navy-900"}>
-        ALARAF <span className="text-brand-red">EXPORT</span>
+        ALARAF <span className="text-accent">EXPORT</span>
       </span>
     </span>
   );
