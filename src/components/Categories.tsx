@@ -3,8 +3,8 @@ import { Palmtree, Droplets, Wheat, Hammer, Building2, FlaskConical } from "luci
 import { Section, SectionHeader, PhotoCard } from "./ui";
 
 const meta = [
-  { icon: Palmtree, image: "/images/dates.webp" },
-  { icon: Droplets, image: "/images/olive-oil.webp" },
+  { icon: Palmtree },
+  { icon: Droplets },
   { icon: Wheat }, { icon: Hammer }, { icon: Building2 }, { icon: FlaskConical },
 ] as const;
 
@@ -16,7 +16,7 @@ export function Categories() {
       <SectionHeader eyebrow={t("eyebrow")} title={t("title")} muted={t("muted")} description={t("desc")} />
       <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((c, i) => (
-          <PhotoCard key={c.n} title={c.n} description={c.d} icon={meta[i].icon} image={"image" in meta[i] ? meta[i].image : undefined} cta={t("more")} />
+          <PhotoCard key={c.n} title={c.n} description={c.d} icon={meta[i].icon} cta={t("more")} />
         ))}
       </div>
     </Section>
