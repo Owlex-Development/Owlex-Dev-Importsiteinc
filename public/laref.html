@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Laref Export — From Algeria to Africa, at full scale.</title>
-<link rel="preload" as="image" href="/media/1-dates.jpg">
 <meta name="description" content="Wholesale Algerian dates, food, building materials, chemicals and household goods, shipped by road and sea across Africa with secured payment.">
 <meta name="robots" content="noindex">
 <style>
@@ -223,13 +222,26 @@ img.bg.failed{opacity:0}
   .row{grid-template-columns:1fr;gap:20px}
   .cols{grid-template-columns:1fr;gap:20px}
 }
+/* ---------- loading screen ---------- */
+#loader{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  background:var(--bg);transition:opacity .5s ease,visibility .5s}
+#loader p{font:800 22px Display,system-ui,sans-serif;letter-spacing:.3em;text-indent:.3em;color:var(--cream)}
+#loader .bar{width:180px;height:2px;background:rgba(247,245,239,.18);overflow:hidden}
+#loader i{display:block;width:100%;height:100%;background:var(--accent);transform:scaleX(.04);transform-origin:left;transition:transform .3s ease}
+#loader.done{opacity:0;visibility:hidden}
+body.loading{overflow:hidden}
 </style>
 </head>
-<body>
+<body class="loading">
+<div id="loader" role="status" aria-label="Loading">
+  <p>LAREF EXPORT</p>
+  <div class="bar"><i></i></div>
+</div>
+<noscript><style>#loader{display:none}</style></noscript>
 <main>
   <!-- 1: video -->
   <section class="page" id="intro">
-    <div class="layer" data-i="0"><video class="bg" autoplay muted loop playsinline disablepictureinpicture poster="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201600%201000%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230b1f3a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23060f1f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%271600%27%20height%3D%271000%27%20fill%3D%27url%28%23g%29%27/%3E%3Crect%20x%3D%27770%27%20width%3D%2760%27%20height%3D%271000%27%20fill%3D%27%23e8c08a%27%20opacity%3D%27.25%27/%3E%3C/svg%3E" aria-label="Background video" src="https://www.pexels.com/download/video/33319888/"></video><div class="tint"></div></div>
+    <div class="layer" data-i="0"><video class="bg" autoplay muted loop playsinline disablepictureinpicture aria-label="Background video" src="https://www.pexels.com/download/video/33319888/"></video><div class="tint"></div></div>
     <section class="stage" data-i="0" aria-labelledby="h-0">
         <p class="eyebrow"><span>WHY LAREF</span></p>
         <h1 class="headline" id="h-0"><span style="top:83.62px">FROM ALGERIA </span><span style="top:137.02px">TO AFRICA, </span><span style="top:187.97px">AT FULL </span><span style="top:247.92px">SCALE.</span></h1>
@@ -251,7 +263,7 @@ img.bg.failed{opacity:0}
   <!-- 2: scenes that change sideways -->
   <section class="page" id="scenes" aria-roledescription="carousel" aria-label="Product categories">
       <div class="slide on" data-i="1">
-      <div class="layer" data-i="1"><img class="bg" src="/media/1-dates.jpg" alt="Dates and desert produce" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
+      <div class="layer" data-i="1"><img class="bg" data-src="/media/1-dates.jpg" data-hi="17877982" alt="Dates and desert produce" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="1" aria-labelledby="h-1">
         <p class="eyebrow"><span>01 — DATES &amp; DESERT PRODUCE</span></p>
         <h2 class="headline" id="h-1"><span style="top:120px">BORN IN </span><span style="top:181.74px">THE SAHARA.</span></h2>
@@ -269,7 +281,7 @@ img.bg.failed{opacity:0}
       </section>
       </div>
       <div class="slide" data-i="2">
-      <div class="layer" data-i="2"><img class="bg" data-src="/media/2-food.jpg" alt="Food staples" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
+      <div class="layer" data-i="2"><img class="bg" data-src="/media/2-food.jpg" data-hi="38536813" alt="Food staples" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="2" aria-labelledby="h-2">
         <p class="eyebrow"><span>02 — FOOD STAPLES</span></p>
         <h2 class="headline" id="h-2"><span style="top:120px">FEEDING </span><span style="top:181.74px">A CONTINENT.</span></h2>
@@ -287,7 +299,7 @@ img.bg.failed{opacity:0}
       </section>
       </div>
       <div class="slide" data-i="3">
-      <div class="layer" data-i="3"><img class="bg" data-src="/media/3-build.jpg" alt="Building materials" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
+      <div class="layer" data-i="3"><img class="bg" data-src="/media/3-build.jpg" data-hi="129544" alt="Building materials" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="3" aria-labelledby="h-3">
         <p class="eyebrow"><span>03 — BUILDING MATERIALS</span></p>
         <h2 class="headline" id="h-3"><span style="top:120px">BUILT </span><span style="top:181.74px">TO LAST.</span></h2>
@@ -305,7 +317,7 @@ img.bg.failed{opacity:0}
       </section>
       </div>
       <div class="slide" data-i="4">
-      <div class="layer" data-i="4"><img class="bg" data-src="/media/4-chem.jpg" alt="Chemicals and fertilisers" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
+      <div class="layer" data-i="4"><img class="bg" data-src="/media/4-chem.jpg" data-hi="2391" alt="Chemicals and fertilisers" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="4" aria-labelledby="h-4">
         <p class="eyebrow"><span>04 — CHEMICALS &amp; FERTILISERS</span></p>
         <h2 class="headline" id="h-4"><span style="top:100px">POWERING </span><span style="top:161.74px">AFRICAN </span><span style="top:223.48px">FARMS.</span></h2>
@@ -323,7 +335,7 @@ img.bg.failed{opacity:0}
       </section>
       </div>
       <div class="slide" data-i="5">
-      <div class="layer" data-i="5"><img class="bg" data-src="https://images.pexels.com/photos/31019572/pexels-photo-31019572.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="Household appliances" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
+      <div class="layer" data-i="5"><img class="bg" data-src="https://images.pexels.com/photos/31019572/pexels-photo-31019572.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" data-hi="31019572" alt="Household appliances" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="5" aria-labelledby="h-5">
         <p class="eyebrow"><span>05 — HOUSEHOLD &amp; ELECTRONICS</span></p>
         <h2 class="headline" id="h-5"><span style="top:120px">MADE IN </span><span style="top:181.74px">ALGERIA.</span></h2>
@@ -341,7 +353,7 @@ img.bg.failed{opacity:0}
       </section>
       </div>
       <div class="slide" data-i="6">
-      <div class="layer" data-i="6"><img class="bg" data-src="/media/6-pharma.jpg" alt="Pharmaceuticals and cosmetics" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
+      <div class="layer" data-i="6"><img class="bg" data-src="/media/6-pharma.jpg" data-hi="11589239" alt="Pharmaceuticals and cosmetics" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="6" aria-labelledby="h-6">
         <p class="eyebrow"><span>06 — PHARMA &amp; COSMETICS</span></p>
         <h2 class="headline" id="h-6"><span style="top:120px">CARE, </span><span style="top:181.74px">CERTIFIED.</span></h2>
@@ -359,7 +371,7 @@ img.bg.failed{opacity:0}
       </section>
       </div>
       <div class="slide" data-i="7">
-      <div class="layer" data-i="7"><img class="bg" data-src="/media/7-port.jpg" alt="Export and shipping" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
+      <div class="layer" data-i="7"><img class="bg" data-src="/media/7-port.jpg" data-hi="30838763" alt="Export and shipping" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="7" aria-labelledby="h-7">
         <p class="eyebrow"><span>07 — START AN ORDER</span></p>
         <h2 class="headline" id="h-7"><span style="top:100px">YOUR NEXT </span><span style="top:161.74px">CONTAINER </span><span style="top:223.48px">STARTS HERE.</span></h2>
@@ -418,19 +430,10 @@ img.bg.failed{opacity:0}
   var video = intro.querySelector("video");
   var cue = intro.querySelector(".cue");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var loading = true;
 
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function stageOf(k) { return slides[k].querySelector(".stage"); }
-
-  document.querySelectorAll("img.bg").forEach(function (img) {
-    img.addEventListener("error", function () { img.classList.add("failed"); });
-  });
-  function load(k) {
-    var img = slides[(k + slides.length) % slides.length].querySelector("img[data-src]");
-    if (!img) return;
-    img.src = img.getAttribute("data-src");
-    img.removeAttribute("data-src");
-  }
 
   /* ---------- sideways slides ---------- */
   var DWELL = 6000;
@@ -454,7 +457,6 @@ img.bg.failed{opacity:0}
     var from = slides[current], to = slides[n];
     clearTimeout(tidy);
     slides.forEach(function (s) { if (s !== from) rest(s); });
-    load(n); load(n + 1); load(n - 1);
     from.classList.remove("anim");
     from.style.transform = "";
     to.style.transform = "translateX(" + dir * 100 + "%)";
@@ -490,7 +492,7 @@ img.bg.failed{opacity:0}
   new IntersectionObserver(function (e) {
     var r = e[e.length - 1].intersectionRatio;
     if (r >= 0.6) {
-      if (!seen) { seen = true; load(0); load(1); stageOf(current).classList.add("is-active"); schedule(); }
+      if (!seen) { seen = true; stageOf(current).classList.add("is-active"); schedule(); }
     } else {
       seen = false; clearTimeout(timer);
       if (r === 0) stageOf(current).classList.remove("is-active");
@@ -533,6 +535,7 @@ img.bg.failed{opacity:0}
   function inScenes() { return Math.abs(window.scrollY - scenes.offsetTop) < 3; }
 
   window.addEventListener("wheel", function (e) {
+    if (loading) { e.preventDefault(); return; }
     if (e.ctrlKey) return;
     var fresh = e.timeStamp - lastWheel > QUIET;
     lastWheel = e.timeStamp;
@@ -567,6 +570,7 @@ img.bg.failed{opacity:0}
       : null;
   }, { passive: true });
   window.addEventListener("touchmove", function (e) {
+    if (loading) { if (e.cancelable) e.preventDefault(); return; }
     if (!touch || e.touches.length !== 1) return;
     var dx = e.touches[0].clientX - touch.x, dy = e.touches[0].clientY - touch.y;
     if (!touch.mode) {
@@ -594,6 +598,7 @@ img.bg.failed{opacity:0}
 
   window.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (loading) { if (e.key !== "Tab") e.preventDefault(); return; }
     if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && inScenes()) {
       var side = e.key === "ArrowRight" ? 1 : -1;
       e.preventDefault(); show(current + side, side); return;
@@ -627,8 +632,71 @@ img.bg.failed{opacity:0}
   resize();
   page = nearest();
   mark();
-  heroStage.classList.add("is-active");
   onScroll();
+
+  /* ---------- show the site only when the video and photos are ready ---------- */
+  var MAX_WAIT = 25000;   // never trap a visitor on a slow connection
+  var loader = document.getElementById("loader");
+  var bar = loader.querySelector("i");
+
+  function sharpPhone() {   // tall, dense screens crop a wide photo and need far more pixels
+    var saving = navigator.connection && navigator.connection.saveData;
+    return !saving && window.devicePixelRatio > 1.5 && window.matchMedia("(max-width: 900px) and (orientation: portrait)").matches;
+  }
+  function photo(img) {
+    return new Promise(function (done) {
+      var small = img.getAttribute("data-src");
+      var large = "";
+      if (sharpPhone()) {
+        var h = Math.min(2600, Math.round(window.innerHeight * window.devicePixelRatio));
+        var id = img.getAttribute("data-hi");
+        large = "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&h=" + h;
+      }
+      var triedSmall = !large;
+      img.onload = done;
+      img.onerror = function () {
+        if (!triedSmall) { triedSmall = true; img.src = small; return; }
+        img.classList.add("failed"); done();
+      };
+      img.src = large || small;
+    });
+  }
+  function clip() {
+    return new Promise(function (done) {
+      function ok() { done(); }
+      function broken() { video.poster = "/media/7-port.jpg"; done(); }
+      if (video.error) return broken();
+      if (!video.paused && video.readyState >= 3) return ok();
+      video.addEventListener("playing", ok, { once: true });
+      video.addEventListener("canplaythrough", ok, { once: true });
+      video.addEventListener("error", broken, { once: true });
+      var r = video.play();
+      if (r) r.catch(function () {          // autoplay refused (e.g. low power mode)
+        if (video.readyState >= 2) ok(); else video.addEventListener("loadeddata", ok, { once: true });
+      });
+    });
+  }
+
+  var jobs = [].map.call(document.querySelectorAll("img.bg"), photo);
+  var videoReady = clip();
+  jobs.push(videoReady);
+  var finished = 0;
+  jobs.forEach(function (job) {
+    job.then(function () { bar.style.transform = "scaleX(" + (++finished / jobs.length) + ")"; });
+  });
+
+  function reveal() {
+    if (!loading) return;
+    loading = false;
+    clearTimeout(giveUp);
+    if (video.readyState < 2) video.poster = "/media/7-port.jpg";
+    document.body.classList.remove("loading");
+    loader.classList.add("done");
+    resize();
+    heroStage.classList.add("is-active");
+  }
+  var giveUp = setTimeout(reveal, MAX_WAIT);
+  Promise.all(jobs).then(reveal);
 })();
 </script>
 </body>
