@@ -16,7 +16,7 @@
   src:local("Oswald"),local("Barlow Condensed"),local("Arial Narrow")}
 
 :root{--cream:#F7F5EF;--white:#F9F9F9;--ink:rgba(255,255,255,.88);--accent:#D6523A;--bg:#0a0b0c;
-  --s:1}  /* set by script: min(height / 800, width / 716) */
+  --s:min(100vh / 800, 100vw / 716)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:auto}
 html{background:var(--bg);scroll-snap-type:y proximity;scrollbar-width:none}
@@ -197,13 +197,6 @@ img.bg.failed{opacity:0}
 @media (max-width:609px){
   .layer:not([data-i="0"])::after{background:linear-gradient(to top,rgba(0,0,0,.74) 0%,rgba(0,0,0,.62) 52%,transparent 74%),linear-gradient(rgba(0,0,0,.35),transparent 30%)}
 }
-.autoplay{position:absolute;z-index:5;top:max(14px, env(safe-area-inset-top));right:max(14px, env(safe-area-inset-right));
-  width:30px;height:30px;border-radius:50%;border:1px solid rgba(247,245,239,.5);background:rgba(0,0,0,.35);cursor:pointer;pointer-events:auto}
-.autoplay::before{content:"";position:absolute;left:10px;top:9px;width:8px;height:10px;
-  border-left:3px solid var(--cream);border-right:3px solid var(--cream)}
-.autoplay.paused::before{left:11px;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;
-  border-left:9px solid var(--cream);border-right:0}
-.autoplay:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -344,7 +337,6 @@ img.bg.failed{opacity:0}
         <p class="foot">LAREF EXPORT SARL · ALGIERS, ALGERIA</p>
       </section>
     </main>
-    <button type="button" class="autoplay" aria-label="Pause automatic scrolling"></button>
     <nav class="rail" aria-label="Scenes">
       <button type="button" data-i="0" aria-label="Scene 1: Hero"></button>
       <button type="button" data-i="1" aria-label="Scene 2: Dates and desert produce"></button>
@@ -378,17 +370,15 @@ img.bg.failed{opacity:0}
   var video = document.querySelector("video.bg");
   var cue = document.querySelector(".cue");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var phone = window.matchMedia("(max-width: 609px)");
   var LAST = stages.length - 1;
   var vh = 1, ticking = false, videoOn = true;
 
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
   // one scroll "page" is one spacer: stable while mobile toolbars show and hide
-  function measure() {
-    vh = spacer.offsetHeight || window.innerHeight;
-    var frame = layers[0];
-    document.documentElement.style.setProperty("--s", Math.min(frame.offsetHeight / 800, frame.offsetWidth / 716));
-  }
+  function measure() { vh = spacer.offsetHeight || window.innerHeight; }
 
   document.querySelectorAll("img.bg").forEach(function (img) {
     img.addEventListener("error", function () { img.classList.add("failed"); });
@@ -402,23 +392,29 @@ img.bg.failed{opacity:0}
     img.removeAttribute("data-src");
   }
 
-  function style(el, visible, z, opacity, transform) {
+  function style(el, visible, z, opacity, transform, filter, mask) {
     var s = el.style;
     s.visibility = visible ? "visible" : "hidden";
-    s.zIndex = z; s.opacity = opacity; s.transform = transform;
+    s.zIndex = z; s.opacity = opacity; s.transform = transform; s.filter = filter;
+    s.maskImage = mask; s.webkitMaskImage = mask;
   }
 
-  // pages travel vertically: the current one leaves upward, the next follows it
   function paintLayers(i, p) {
+    var soft = phone.matches ? 45 : 35;
     layers.forEach(function (el, k) {
       el.classList.toggle("moving", p > 0 && (k === i || k === i + 1));
       if (k === i) {
-        style(el, true, 1, 1, !reduced.matches && p ? "translate3d(0," + (-p * 100) + "%,0)" : "");
+        if (reduced.matches) style(el, true, 1, 1, "", "", "");
+        else style(el, true, 1, 1, p ? "scale(" + (1 + 0.06 * p) + ")" : "", p ? "brightness(" + (1 - 0.25 * p) + ")" : "", "");
       } else if (k === i + 1 && p > 0) {
-        if (reduced.matches) style(el, true, 2, p, "");
-        else style(el, true, 2, 1, "translate3d(0," + ((1 - p) * 100) + "%,0)");
+        if (reduced.matches) { style(el, true, 2, p, "", "", ""); return; }
+        var e = smoothstep(0, 0.85, p);
+        var w = p * (100 + soft) + "%";   // ends fully opaque at p = 1
+        el.style.setProperty("--w", w);
+        style(el, true, 2, e, "scale(" + (1.08 - 0.08 * e) + ")", "",
+          "linear-gradient(to top, #000 calc(var(--w) - " + soft + "%), transparent var(--w))");
       } else {
-        style(el, false, 0, 1, "");
+        style(el, false, 0, 1, "", "", "");
       }
     });
   }
@@ -433,17 +429,18 @@ img.bg.failed{opacity:0}
 
   function paintStages(i, p) {
     var current = p < 0.5 ? i : i + 1;
-    var height = layers[0].offsetHeight;
     stages.forEach(function (el, k) {
       if (reduced.matches) {
         stage(el, k === current, 1, 0);
         el.classList.toggle("is-active", k === current);
-      } else if (k === i) {                       // leaving (or resting)
-        stage(el, true, 1, -p * height);
-        if (p < 0.85) el.classList.add("is-active");
-      } else if (k === i + 1 && p > 0) {          // arriving from below
-        stage(el, true, 1, (1 - p) * height);
-        el.classList.toggle("is-active", p >= 0.15);
+      } else if (k === i) {                       // outgoing (or resting)
+        var f = clamp(p / 0.35, 0, 1);
+        stage(el, true, 1 - f, -14 * f);
+        if (p < 0.35) el.classList.add("is-active");
+        else if (p >= 0.62) el.classList.remove("is-active");
+      } else if (k === i + 1 && p > 0) {          // incoming
+        stage(el, true, 1, 0);
+        el.classList.toggle("is-active", p >= 0.62);
       } else {
         stage(el, false, 1, 0);
         el.classList.remove("is-active");
@@ -491,45 +488,6 @@ img.bg.failed{opacity:0}
     if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); go(Math.floor(t + 0.01) + 1); }
     else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); go(Math.ceil(t - 0.01) - 1); }
   });
-
-  /* ---------- automatic advance; any manual input takes over ---------- */
-  var DWELL = 6000;   // time on each page
-  var IDLE = 12000;   // wait after the visitor scrolls, taps or types
-  var toggle = document.querySelector(".autoplay");
-  var auto = !reduced.matches, timer = 0;
-
-  function schedule(ms) {
-    clearTimeout(timer);
-    if (auto && !document.hidden) timer = setTimeout(step, ms);
-  }
-  function step() {
-    var k = Math.round(window.scrollY / vh);
-    var busy = document.activeElement && document.activeElement.classList.contains("btn");
-    if (!busy) {
-      if (k >= LAST) return;            // rest on the contact page
-      go(k + 1);
-    }
-    schedule(DWELL);
-  }
-  function paintToggle() {
-    toggle.classList.toggle("paused", !auto);
-    toggle.setAttribute("aria-label", auto ? "Pause automatic scrolling" : "Start automatic scrolling");
-  }
-  toggle.addEventListener("click", function () {
-    auto = !auto;
-    paintToggle();
-    if (!auto) { clearTimeout(timer); window.scrollTo({ top: window.scrollY }); return; }
-    if (Math.round(window.scrollY / vh) >= LAST) go(0);
-    schedule(DWELL);
-  });
-  ["wheel", "touchstart", "touchend", "pointerdown", "keydown"].forEach(function (type) {
-    window.addEventListener(type, function (e) {
-      if (e.target !== toggle) schedule(IDLE);
-    }, { passive: true });
-  });
-  document.addEventListener("visibilitychange", function () { schedule(DWELL); });
-  paintToggle();
-  schedule(DWELL);
 
   function resize() { measure(); request(); }
   window.addEventListener("scroll", request, { passive: true });
