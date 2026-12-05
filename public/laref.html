@@ -47,7 +47,6 @@ img.bg.failed{opacity:0}
 .headline{position:absolute;left:0;top:0;width:1280px;margin:0;font:800 61.74px/61.74px Display,system-ui,sans-serif;
   word-spacing:2.691px;text-align:center;text-transform:uppercase;color:var(--cream);text-shadow:0 15px 36px rgba(0,0,0,.50)}
 .headline span{position:absolute;left:0;width:1280px;display:block;white-space:nowrap;letter-spacing:-.01em;text-indent:-.01em}
-.mark{position:absolute;left:614px;top:493.6px;width:52px;height:52px;overflow:visible;transform-origin:50% 50%}
 
 .feature{position:absolute;top:0;width:500px;height:800px}
 .f-left{right:748.5px;text-align:right}
@@ -95,7 +94,6 @@ img.bg.failed{opacity:0}
   .is-active .headline span:nth-child(2){animation-delay:.37s}
   .is-active .headline span:nth-child(3){animation-delay:.46s}
   .is-active .headline span:nth-child(4){animation-delay:.55s}
-  .is-active .mark{animation:markIn .7s cubic-bezier(.2,.9,.25,1) .72s both}
   .is-active .f-left{animation:blockInL .75s cubic-bezier(.16,1,.3,1) .82s both}
   .is-active .f-right{animation:blockInR .75s cubic-bezier(.16,1,.3,1) .90s both}
   .is-active .cue i{animation:pulse .9s ease-in-out 1.7s 3}
@@ -104,7 +102,6 @@ img.bg.failed{opacity:0}
 @keyframes lineIn{0%{opacity:0;transform:translateY(.26em);clip-path:inset(100% -30% 0% -30%)}
   35%{opacity:1} 90%{clip-path:inset(0% -30% -100% -30%)}
   100%{opacity:1;transform:none;clip-path:inset(-80% -30% -100% -30%)}}
-@keyframes markIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
 @keyframes blockInL{from{opacity:0;transform:translate(-12px,8px)}to{opacity:1;transform:none}}
 @keyframes blockInR{from{opacity:0;transform:translate(12px,8px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
@@ -116,12 +113,11 @@ img.bg.failed{opacity:0}
     grid-template-columns:minmax(0,1fr) var(--rail) minmax(0,1fr);
     grid-template-rows:auto auto 1fr auto auto minmax(0,.38fr);
     padding:calc(46 * var(--u)) clamp(24px,5.2vw,72px) calc(24 * var(--u))}
-  .eyebrow,.headline,.feature,.ftitle,.ftext,.feature .icon,.headline span,.mark,.btn,.foot,.cue{position:static}
+  .eyebrow,.headline,.feature,.ftitle,.ftext,.feature .icon,.headline span,.btn,.foot,.cue{position:static}
   .eyebrow,.headline,.feature,.foot,.cue{width:auto;height:auto}
   .eyebrow{grid-area:1/1/2/-1;font-size:calc(11 * var(--u));line-height:1.2;letter-spacing:.304em;text-indent:.304em;word-spacing:.07em;margin-bottom:calc(20 * var(--u))}
   .headline{grid-area:2/1/3/-1;font-size:calc(84 * var(--u));line-height:.92;word-spacing:.0436em}
   .headline span{width:auto;white-space:normal;letter-spacing:-.012em}
-  .mark{grid-area:4/1/5/-1;justify-self:center;width:calc(64 * var(--u));height:calc(64 * var(--u));margin-bottom:calc(16 * var(--u))}
   .f-left{grid-area:5/1/6/2}
   .f-right{grid-area:5/3/6/4}
   .feature .icon{display:block;width:calc(42 * var(--u));height:calc(46 * var(--u));margin-bottom:calc(14 * var(--u))}
@@ -146,12 +142,11 @@ img.bg.failed{opacity:0}
     grid-template-columns:100%;grid-template-rows:auto auto 1fr auto auto auto minmax(min-content,.3fr);
     padding:calc(30 * var(--u)) max(calc(22 * var(--u)), env(safe-area-inset-right))
       max(calc(32 * var(--u)), env(safe-area-inset-bottom)) max(calc(22 * var(--u)), env(safe-area-inset-left))}
-  .eyebrow,.headline,.feature,.ftitle,.ftext,.feature .icon,.headline span,.mark,.btn,.foot,.cue{position:static}
+  .eyebrow,.headline,.feature,.ftitle,.ftext,.feature .icon,.headline span,.btn,.foot,.cue{position:static}
   .eyebrow,.headline,.feature,.foot,.cue{width:auto;height:auto}
   .eyebrow{grid-row:1;font-size:clamp(8px, calc(9.5 * var(--u)), 11px);line-height:1.2;letter-spacing:.304em;margin-bottom:calc(16 * var(--u))}
   .headline{grid-row:2;font-size:clamp(26px, min(11.6vw, calc(52 * var(--u))), 64px);line-height:.92}
   .headline span{width:auto;white-space:normal;letter-spacing:-.012em}
-  .mark{grid-row:4;justify-self:center;width:clamp(38px, calc(46 * var(--u)), 54px);height:clamp(38px, calc(46 * var(--u)), 54px);margin-bottom:calc(18 * var(--u))}
   .f-left{grid-row:5;margin-bottom:calc(26 * var(--u))}
   .f-right{grid-row:6}
   .feature .icon{width:clamp(26px, calc(34 * var(--u)), 40px);height:clamp(28px, calc(37 * var(--u)), 43px);margin-bottom:calc(8 * var(--u))}
@@ -175,7 +170,6 @@ img.bg.failed{opacity:0}
   .stage{padding-top:14px;padding-bottom:22px}
   .eyebrow{margin-bottom:8px}
   .headline{font-size:clamp(24px, min(9vw, 6.2vh), 52px)}
-  .mark{width:30px;height:30px;margin-bottom:6px}
   .f-left{margin-bottom:8px}
   .feature .icon{width:24px;height:26px;margin-bottom:4px}
   .ftitle{font-size:14px;margin-bottom:4px}
@@ -242,7 +236,6 @@ body.loading{overflow:hidden}
     <section class="stage" data-i="0" aria-labelledby="h-0">
         <p class="eyebrow"><span>WHY LAREF</span></p>
         <h1 class="headline" id="h-0"><span style="top:83.62px">FROM ALGERIA </span><span style="top:137.02px">TO AFRICA, </span><span style="top:187.97px">AT FULL </span><span style="top:247.92px">SCALE.</span></h1>
-        <svg class="mark" viewBox="0 0 52 52" fill="none" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="23" stroke="#D6523A" stroke-width="1.6" stroke-dasharray="98.3 46.3" transform="rotate(2.5 26 26)"/><g stroke="#D6523A" stroke-width="1.6" stroke-linecap="round"><circle cx="26.5" cy="26.1" r="2.3"/><path d="M28.9 27.6C31.6 29 32.9 31.2 31.8 33.3 30.7 35.4 27.2 36.1 24.2 35.1"/></g></svg>
         <div class="feature f-left">
           <svg class="icon" viewBox="0 0 35 34" width="35" height="34" aria-hidden="true" focusable="false" ><defs><clipPath id="gclip"><circle cx="17.5" cy="17" r="9.8"/></clipPath></defs><circle cx="17.5" cy="17" r="16.5" fill="none" stroke="#F9F9F9" stroke-width="1.9" stroke-dasharray="3.6 3"/><circle cx="17.5" cy="17" r="9.8" fill="#F9F9F9"/><path d="M11.9 7.2V26.8M17.5 7.2V26.8M23.1 7.2V26.8M7.7 11.4H27.3M7.7 17H27.3M7.7 22.6H27.3" fill="none" stroke="#101215" stroke-width=".9" clip-path="url(#gclip)"/></svg>
           <h2 class="ftitle"><span>One partner for </span><span>all of Africa</span></h2>
@@ -264,7 +257,6 @@ body.loading{overflow:hidden}
       <section class="stage" data-i="1" aria-labelledby="h-1">
         <p class="eyebrow"><span>01 — DESERT PRODUCE</span></p>
         <h2 class="headline" id="h-1"><span style="top:120px">BORN IN </span><span style="top:181.74px">THE SAHARA.</span></h2>
-        <svg class="mark" viewBox="0 0 52 52" fill="none" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="23" stroke="#D6523A" stroke-width="1.6" stroke-dasharray="98.3 46.3" transform="rotate(2.5 26 26)"/><g stroke="#D6523A" stroke-width="1.6" stroke-linecap="round"><circle cx="26.5" cy="26.1" r="2.3"/><path d="M28.9 27.6C31.6 29 32.9 31.2 31.8 33.3 30.7 35.4 27.2 36.1 24.2 35.1"/></g></svg>
         <div class="feature f-left">
           <svg class="icon" viewBox="0 0 35 34" width="35" height="34" aria-hidden="true" focusable="false" ><g fill="#F9F9F9"><path d="M16 13h3l1.8 20h-6.6z"/><path d="M17.5 13C14 6 8 5 2 9.500c6-1.500 11 0 15.500 4.500zM17.5 13C21 6 27 5 33 9.500c-6-1.500-11 0-15.500 4.500zM17.5 13C12 10.500 6 13 4 20.500c4-5 8.500-6.500 13.500-6.500zM17.5 13C23 10.500 29 13 31 20.500c-4-5-8.500-6.500-13.500-6.500zM17.5 14C14.500 9 15 4 17.500 .8c2.500 3.200 3 8.200 0 13.200z"/><circle cx="14.5" cy="17" r="2"/><circle cx="20.5" cy="17" r="2"/></g><path d="M16 21.500h3M15.600 25h3.800M15.200 28.500h4.600" stroke="#101215" stroke-width=".9"/></svg>
           <h3 class="ftitle"><span>Deglet Nour </span><span>and more</span></h3>
@@ -282,7 +274,6 @@ body.loading{overflow:hidden}
       <section class="stage" data-i="2" aria-labelledby="h-2">
         <p class="eyebrow"><span>02 — FOOD INDUSTRIES</span></p>
         <h2 class="headline" id="h-2"><span style="top:120px">FEEDING </span><span style="top:181.74px">A CONTINENT.</span></h2>
-        <svg class="mark" viewBox="0 0 52 52" fill="none" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="23" stroke="#D6523A" stroke-width="1.6" stroke-dasharray="98.3 46.3" transform="rotate(2.5 26 26)"/><g stroke="#D6523A" stroke-width="1.6" stroke-linecap="round"><circle cx="26.5" cy="26.1" r="2.3"/><path d="M28.9 27.6C31.6 29 32.9 31.2 31.8 33.3 30.7 35.4 27.2 36.1 24.2 35.1"/></g></svg>
         <div class="feature f-left">
           <svg class="icon" viewBox="0 0 35 34" width="35" height="34" aria-hidden="true" focusable="false" ><g fill="#F9F9F9"><rect x="16.600" y="8" width="1.800" height="25.500" rx=".9"/><ellipse cx="17.500" cy="5.500" rx="2.700" ry="5"/><ellipse cx="12.9" cy="10" rx="2.7" ry="5" transform="rotate(-38 12.9 10)"/><ellipse cx="22.1" cy="10" rx="2.7" ry="5" transform="rotate(38 22.1 10)"/><ellipse cx="12.9" cy="16.5" rx="2.7" ry="5" transform="rotate(-38 12.9 16.5)"/><ellipse cx="22.1" cy="16.5" rx="2.7" ry="5" transform="rotate(38 22.1 16.5)"/><ellipse cx="12.9" cy="23" rx="2.7" ry="5" transform="rotate(-38 12.9 23)"/><ellipse cx="22.1" cy="23" rx="2.7" ry="5" transform="rotate(38 22.1 23)"/></g></svg>
           <h3 class="ftitle"><span>The pantry, </span><span>by the container</span></h3>
@@ -300,7 +291,6 @@ body.loading{overflow:hidden}
       <section class="stage" data-i="3" aria-labelledby="h-3">
         <p class="eyebrow"><span>03 — BUILDING MATERIALS &amp; STEEL</span></p>
         <h2 class="headline" id="h-3"><span style="top:120px">BUILT </span><span style="top:181.74px">TO LAST.</span></h2>
-        <svg class="mark" viewBox="0 0 52 52" fill="none" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="23" stroke="#D6523A" stroke-width="1.6" stroke-dasharray="98.3 46.3" transform="rotate(2.5 26 26)"/><g stroke="#D6523A" stroke-width="1.6" stroke-linecap="round"><circle cx="26.5" cy="26.1" r="2.3"/><path d="M28.9 27.6C31.6 29 32.9 31.2 31.8 33.3 30.7 35.4 27.2 36.1 24.2 35.1"/></g></svg>
         <div class="feature f-left">
           <svg class="icon" viewBox="0 0 35 34" width="35" height="34" aria-hidden="true" focusable="false" ><g fill="#F9F9F9"><rect x="1" y="4" width="10" height="7" rx=".5"/><rect x="12.5" y="4" width="10" height="7" rx=".5"/><rect x="24" y="4" width="10" height="7" rx=".5"/><rect x="1" y="13" width="4.5" height="7" rx=".5"/><rect x="7" y="13" width="10" height="7" rx=".5"/><rect x="18.5" y="13" width="10" height="7" rx=".5"/><rect x="30" y="13" width="4" height="7" rx=".5"/><rect x="1" y="22" width="10" height="7" rx=".5"/><rect x="12.5" y="22" width="10" height="7" rx=".5"/><rect x="24" y="22" width="10" height="7" rx=".5"/></g></svg>
           <h3 class="ftitle"><span>From the kiln </span><span>to the site</span></h3>
@@ -318,7 +308,6 @@ body.loading{overflow:hidden}
       <section class="stage" data-i="4" aria-labelledby="h-4">
         <p class="eyebrow"><span>04 — APPLIANCES &amp; ELECTRONICS</span></p>
         <h2 class="headline" id="h-4"><span style="top:120px">MADE IN </span><span style="top:181.74px">ALGERIA.</span></h2>
-        <svg class="mark" viewBox="0 0 52 52" fill="none" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="23" stroke="#D6523A" stroke-width="1.6" stroke-dasharray="98.3 46.3" transform="rotate(2.5 26 26)"/><g stroke="#D6523A" stroke-width="1.6" stroke-linecap="round"><circle cx="26.5" cy="26.1" r="2.3"/><path d="M28.9 27.6C31.6 29 32.9 31.2 31.8 33.3 30.7 35.4 27.2 36.1 24.2 35.1"/></g></svg>
         <div class="feature f-left">
           <svg class="icon" viewBox="0 0 35 34" width="35" height="34" aria-hidden="true" focusable="false" ><path d="M2.500 15.500L17.500 2.500l15 13M6 13.500V32h23V13.500" fill="none" stroke="#F9F9F9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path fill="#F9F9F9" d="M14 13h1.800v4H14zM19.200 13H21v4h-1.8zM12 17h11v3.500a5.500 5.500 0 0 1-4.500 5.400V32h-2v-6.100a5.500 5.500 0 0 1-4.500-5.400z"/></svg>
           <h3 class="ftitle"><span>Home and </span><span>comfort</span></h3>
@@ -336,7 +325,6 @@ body.loading{overflow:hidden}
       <section class="stage" data-i="5" aria-labelledby="h-5">
         <p class="eyebrow"><span>05 — HYGIENE &amp; BEAUTY</span></p>
         <h2 class="headline" id="h-5"><span style="top:120px">CLEAN, </span><span style="top:181.74px">EVERY DAY.</span></h2>
-        <svg class="mark" viewBox="0 0 52 52" fill="none" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="23" stroke="#D6523A" stroke-width="1.6" stroke-dasharray="98.3 46.3" transform="rotate(2.5 26 26)"/><g stroke="#D6523A" stroke-width="1.6" stroke-linecap="round"><circle cx="26.5" cy="26.1" r="2.3"/><path d="M28.9 27.6C31.6 29 32.9 31.2 31.8 33.3 30.7 35.4 27.2 36.1 24.2 35.1"/></g></svg>
         <div class="feature f-left">
           <svg class="icon" viewBox="0 0 35 34" width="35" height="34" aria-hidden="true" focusable="false" ><g transform="rotate(-45 17.500 17)"><rect x="1" y="10" width="33" height="14" rx="7" fill="#F9F9F9"/><path d="M17.500 10v14" stroke="#101215" stroke-width="1.6"/><path d="M21 13.500h7" stroke="#101215" stroke-width="1.2" stroke-linecap="round"/></g></svg>
           <h3 class="ftitle"><span>Home and </span><span>personal care</span></h3>
@@ -354,7 +342,6 @@ body.loading{overflow:hidden}
       <section class="stage" data-i="6" aria-labelledby="h-6">
         <p class="eyebrow"><span>06 — HEALTH</span></p>
         <h2 class="headline" id="h-6"><span style="top:120px">CARE, </span><span style="top:181.74px">CERTIFIED.</span></h2>
-        <svg class="mark" viewBox="0 0 52 52" fill="none" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="23" stroke="#D6523A" stroke-width="1.6" stroke-dasharray="98.3 46.3" transform="rotate(2.5 26 26)"/><g stroke="#D6523A" stroke-width="1.6" stroke-linecap="round"><circle cx="26.5" cy="26.1" r="2.3"/><path d="M28.9 27.6C31.6 29 32.9 31.2 31.8 33.3 30.7 35.4 27.2 36.1 24.2 35.1"/></g></svg>
         <div class="feature f-left">
           <svg class="icon" viewBox="0 0 35 34" width="35" height="34" aria-hidden="true" focusable="false" ><g transform="rotate(-45 17.500 17)"><rect x="1" y="10" width="33" height="14" rx="7" fill="#F9F9F9"/><path d="M17.500 10v14" stroke="#101215" stroke-width="1.6"/><path d="M21 13.500h7" stroke="#101215" stroke-width="1.2" stroke-linecap="round"/></g></svg>
           <h3 class="ftitle"><span>Medicines and </span><span>parapharmacy</span></h3>
@@ -396,7 +383,6 @@ body.loading{overflow:hidden}
       <section class="stage" data-i="7" aria-labelledby="h-7">
         <p class="eyebrow"><span>START AN ORDER</span></p>
         <h2 class="headline" id="h-7"><span style="top:100px">YOUR NEXT </span><span style="top:161.74px">CONTAINER </span><span style="top:223.48px">STARTS HERE.</span></h2>
-        <svg class="mark" viewBox="0 0 52 52" fill="none" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="23" stroke="#D6523A" stroke-width="1.6" stroke-dasharray="98.3 46.3" transform="rotate(2.5 26 26)"/><g stroke="#D6523A" stroke-width="1.6" stroke-linecap="round"><circle cx="26.5" cy="26.1" r="2.3"/><path d="M28.9 27.6C31.6 29 32.9 31.2 31.8 33.3 30.7 35.4 27.2 36.1 24.2 35.1"/></g></svg>
         <div class="feature f-left">
           <svg class="icon" viewBox="0 0 35 34" width="35" height="34" aria-hidden="true" focusable="false" ><path fill="#F9F9F9" d="M5 3h25a3.500 3.500 0 0 1 3.500 3.500v16A3.500 3.500 0 0 1 30 26H15l-9 7v-7H5a3.500 3.500 0 0 1-3.500-3.500v-16A3.500 3.500 0 0 1 5 3z"/><g fill="#101215"><circle cx="10.500" cy="14.500" r="2"/><circle cx="17.500" cy="14.500" r="2"/><circle cx="24.500" cy="14.500" r="2"/></g></svg>
           <h3 class="ftitle"><span>Request </span><span>a quote</span></h3>
