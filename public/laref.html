@@ -16,7 +16,7 @@
   src:local("Oswald"),local("Barlow Condensed"),local("Arial Narrow")}
 
 :root{--cream:#F7F5EF;--white:#F9F9F9;--ink:rgba(255,255,255,.88);--accent:#D6523A;--bg:#0a0b0c;
-  --s:min(100vh / 800, 100vw / 716)}
+  --s:1}  /* set by script: min(height / 800, width / 716) */
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:auto}
 html{background:var(--bg);overscroll-behavior:none;scrollbar-width:none}
@@ -25,13 +25,8 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:UI,system-ui,s
   font-kerning:none;font-variant-ligatures:none;font-feature-settings:normal;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
 
-.scroller .spacer{height:100vh;height:100lvh}
-.frame{position:fixed;inset:0;overflow:hidden;background:var(--bg);pointer-events:none}
-.layers,.stages{position:absolute;inset:0}
-.layers{isolation:isolate}
-.layer{position:absolute;inset:0;visibility:hidden}
-.layer[data-i="0"]{visibility:visible}
-.layer.moving{will-change:transform,opacity}
+.page{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.layer{position:absolute;inset:0}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#0a0b0c}
 img.bg.failed{opacity:0}
 .tint,.tint-strong{position:absolute;inset:0;pointer-events:none}
@@ -44,8 +39,8 @@ img.bg.failed{opacity:0}
 
 /* ---------- stage (1280x800 design) ---------- */
 .stage{position:absolute;left:50%;top:50%;width:1280px;height:800px;margin:-400px 0 0 -640px;
-  transform:translateY(var(--ty,0px)) scale(var(--s));transform-origin:50% 50%;visibility:hidden;opacity:0}
-.stage.is-active{opacity:var(--o,1)}
+  transform:scale(var(--s));transform-origin:50% 50%;opacity:0}
+.stage.is-active{opacity:1}
 .eyebrow{position:absolute;left:0;top:67.8px;width:1280px;margin:0;font:700 7.4px/7.4px UI,system-ui,sans-serif;
   word-spacing:.522px;text-align:center;text-transform:uppercase;color:var(--cream);letter-spacing:2.252px;text-indent:2.252px;
   text-shadow:0 1px 3px rgba(0,0,0,.45)}
@@ -75,9 +70,8 @@ img.bg.failed{opacity:0}
   border:1px solid var(--cream);color:var(--cream);background:transparent;text-decoration:none;white-space:nowrap}
 .f-left .btn{right:12px}
 .f-right .btn{left:12px}
-.stage.is-active:not(.gone) .btn{pointer-events:auto}
 .btn:hover{background:var(--accent);border-color:var(--accent)}
-.btn:focus-visible,.rail button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.btn:focus-visible,.dots button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 .foot{position:absolute;left:0;top:782px;width:1280px;text-align:center;font:400 6.6px UI,system-ui,sans-serif;letter-spacing:1.6px;opacity:.6}
 
 .cue{position:absolute;left:0;top:762px;width:1280px;text-align:center;font:700 6.6px UI,system-ui,sans-serif;letter-spacing:2.2px;
@@ -86,11 +80,14 @@ img.bg.failed{opacity:0}
 .cue i{display:block;width:1px;height:18px;margin:5px auto 0;background:var(--cream);opacity:.6}
 .cue.off{visibility:hidden}
 
-/* ---------- rail ---------- */
-.rail{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
-.rail button{position:relative;width:6px;height:6px;border:0;border-radius:50%;background:rgba(247,245,239,.4);cursor:pointer;pointer-events:auto}
-.rail button::after{content:"";position:absolute;inset:-7px}
-.rail button[aria-current]{background:var(--cream);box-shadow:0 0 0 1px var(--accent)}
+/* ---------- sideways slides + dots ---------- */
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.slide.on{visibility:visible}
+.slide.anim{transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.dots{position:absolute;z-index:5;left:50%;bottom:max(14px, env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:14px}
+.dots button{position:relative;width:7px;height:7px;border:0;border-radius:50%;background:rgba(247,245,239,.45);cursor:pointer}
+.dots button::after{content:"";position:absolute;inset:-8px -6px}
+.dots button[aria-current]{background:var(--cream);box-shadow:0 0 0 1px var(--accent)}
 
 /* ---------- entrance ---------- */
 @media (prefers-reduced-motion:no-preference){
@@ -116,7 +113,7 @@ img.bg.failed{opacity:0}
 /* ---------- tablet portrait ---------- */
 @media (min-width:610px) and (max-aspect-ratio:1/1){
   :root{--u:min(100vw / 768, 100vh / 1024);--cover:max(100vw / 1280, 100vh / 800);--rail:clamp(120px, calc(var(--cover) * 219), 26vw)}
-  .stage{inset:0;width:auto;height:auto;margin:0;transform:translateY(var(--ty,0px));display:grid;
+  .stage{inset:0;width:auto;height:auto;margin:0;transform:none;display:grid;
     grid-template-columns:minmax(0,1fr) var(--rail) minmax(0,1fr);
     grid-template-rows:auto auto 1fr auto auto minmax(0,.38fr);
     padding:calc(46 * var(--u)) clamp(24px,5.2vw,72px) calc(24 * var(--u))}
@@ -145,9 +142,8 @@ img.bg.failed{opacity:0}
 
 /* ---------- phone ---------- */
 @media (max-width:609px){
-  .frame{height:100vh;height:100dvh}
-  :root{--u:min(100vw / 390, 100vh / 780);--u:min(100vw / 390, 100dvh / 780)}
-  .stage{inset:0;width:auto;height:auto;margin:0;transform:translateY(var(--ty,0px));display:grid;
+  :root{--u:min(100vw / 390, 100vh / 780);--u:min(100vw / 390, 100svh / 780)}
+  .stage{inset:0;width:auto;height:auto;margin:0;transform:none;display:grid;
     grid-template-columns:100%;grid-template-rows:auto auto 1fr auto auto auto minmax(min-content,.3fr);
     padding:calc(30 * var(--u)) max(calc(22 * var(--u)), env(safe-area-inset-right))
       max(calc(32 * var(--u)), env(safe-area-inset-bottom)) max(calc(22 * var(--u)), env(safe-area-inset-left))}
@@ -171,9 +167,8 @@ img.bg.failed{opacity:0}
   .btn{margin-top:calc(10 * var(--u))}
   .cue,.foot{grid-row:7;align-self:end;font-size:6.6px}
   .cue i{height:12px}
-  .rail{top:auto;right:max(14px, env(safe-area-inset-right));bottom:max(8px, env(safe-area-inset-bottom));transform:none;flex-direction:row;gap:10px}
-  .rail button{width:5px;height:5px}
-  .rail button::after{inset:-7px -5px}
+  .dots{bottom:max(8px, env(safe-area-inset-bottom));gap:12px}
+  .dots button{width:6px;height:6px}
 }
 
 /* short phones: tighten so the cue and footer never sit on the copy */
@@ -208,23 +203,34 @@ img.bg.failed{opacity:0}
 }
 /* the lab photo is very bright */
 .layer[data-i="6"] .bg{filter:brightness(.72)}
+
+/* ---------- third part: ordinary scrolling ---------- */
+.more{background:var(--bg);padding:96px max(24px,5vw) 40px;font-family:system-ui,sans-serif}
+.more-in{max-width:1080px;margin:0 auto}
+.more h2{font:800 clamp(34px,5vw,64px)/1.05 Display,system-ui,sans-serif;text-transform:uppercase;color:var(--cream);margin-bottom:40px}
+.row{display:grid;grid-template-columns:320px 1fr;gap:32px;padding:40px 0;border-top:1px solid rgba(247,245,239,.16)}
+.row img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#17191b}
+.row h3{font:700 13px/1.4 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin-bottom:20px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols h4{font-size:18px;line-height:1.25;margin-bottom:8px}
+.cols p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.72)}
+.order{border-top:1px solid rgba(247,245,239,.16);padding:72px 0 24px;text-align:center}
+.order h2{margin-bottom:28px}
+.more .btn{position:static;font-size:12px;padding:14px 24px}
+.more footer{margin-top:64px;text-align:center;font-size:12px;letter-spacing:.14em;color:rgba(247,245,239,.6)}
+@media (max-width:720px){
+  .more{padding-top:64px}
+  .row{grid-template-columns:1fr;gap:20px}
+  .cols{grid-template-columns:1fr;gap:20px}
+}
 </style>
 </head>
 <body>
-
-<div class="frame">
-    <div class="layers">
-      <div class="layer" data-i="0"><video class="bg" autoplay muted loop playsinline disablepictureinpicture poster="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201600%201000%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230b1f3a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23060f1f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%271600%27%20height%3D%271000%27%20fill%3D%27url%28%23g%29%27/%3E%3Crect%20x%3D%27770%27%20width%3D%2760%27%20height%3D%271000%27%20fill%3D%27%23e8c08a%27%20opacity%3D%27.25%27/%3E%3C/svg%3E" aria-label="Background video" src="https://www.pexels.com/download/video/33319888/"></video><div class="tint"></div></div>
-      <div class="layer" data-i="1"><img class="bg" src="/media/1-dates.jpg" alt="Dates and desert produce" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
-      <div class="layer" data-i="2"><img class="bg" data-src="/media/2-food.jpg" alt="Food staples" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
-      <div class="layer" data-i="3"><img class="bg" data-src="/media/3-build.jpg" alt="Building materials" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
-      <div class="layer" data-i="4"><img class="bg" data-src="/media/4-chem.jpg" alt="Chemicals and fertilisers" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
-      <div class="layer" data-i="5"><img class="bg" data-src="https://images.pexels.com/photos/31019572/pexels-photo-31019572.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="Household appliances" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
-      <div class="layer" data-i="6"><img class="bg" data-src="/media/6-pharma.jpg" alt="Pharmaceuticals and cosmetics" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
-      <div class="layer" data-i="7"><img class="bg" data-src="/media/7-port.jpg" alt="Export and shipping" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
-    </div>
-    <main class="stages">
-      <section class="stage" data-i="0" aria-labelledby="h-0">
+<main>
+  <!-- 1: video -->
+  <section class="page" id="intro">
+    <div class="layer" data-i="0"><video class="bg" autoplay muted loop playsinline disablepictureinpicture poster="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201600%201000%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%230b1f3a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23060f1f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%271600%27%20height%3D%271000%27%20fill%3D%27url%28%23g%29%27/%3E%3Crect%20x%3D%27770%27%20width%3D%2760%27%20height%3D%271000%27%20fill%3D%27%23e8c08a%27%20opacity%3D%27.25%27/%3E%3C/svg%3E" aria-label="Background video" src="https://www.pexels.com/download/video/33319888/"></video><div class="tint"></div></div>
+    <section class="stage" data-i="0" aria-labelledby="h-0">
         <p class="eyebrow"><span>WHY LAREF</span></p>
         <h1 class="headline" id="h-0"><span style="top:83.62px">FROM ALGERIA </span><span style="top:137.02px">TO AFRICA, </span><span style="top:187.97px">AT FULL </span><span style="top:247.92px">SCALE.</span></h1>
         <svg class="mark" viewBox="0 0 52 52" fill="none" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="23" stroke="#D6523A" stroke-width="1.6" stroke-dasharray="98.3 46.3" transform="rotate(2.5 26 26)"/><g stroke="#D6523A" stroke-width="1.6" stroke-linecap="round"><circle cx="26.5" cy="26.1" r="2.3"/><path d="M28.9 27.6C31.6 29 32.9 31.2 31.8 33.3 30.7 35.4 27.2 36.1 24.2 35.1"/></g></svg>
@@ -240,6 +246,12 @@ img.bg.failed{opacity:0}
         </div>
         <div class="cue"><span>SCROLL TO EXPLORE</span><i aria-hidden="true"></i></div>
       </section>
+  </section>
+
+  <!-- 2: scenes that change sideways -->
+  <section class="page" id="scenes" aria-roledescription="carousel" aria-label="Product categories">
+      <div class="slide on" data-i="1">
+      <div class="layer" data-i="1"><img class="bg" src="/media/1-dates.jpg" alt="Dates and desert produce" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="1" aria-labelledby="h-1">
         <p class="eyebrow"><span>01 — DATES &amp; DESERT PRODUCE</span></p>
         <h2 class="headline" id="h-1"><span style="top:120px">BORN IN </span><span style="top:181.74px">THE SAHARA.</span></h2>
@@ -255,6 +267,9 @@ img.bg.failed{opacity:0}
           <p class="ftext"><span>Bulk cartons of 5–10 kg or retail boxes. </span><span>Reefer containers by sea, refrigerated </span><span>trucks to the Sahel.</span></p>
         </div>
       </section>
+      </div>
+      <div class="slide" data-i="2">
+      <div class="layer" data-i="2"><img class="bg" data-src="/media/2-food.jpg" alt="Food staples" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="2" aria-labelledby="h-2">
         <p class="eyebrow"><span>02 — FOOD STAPLES</span></p>
         <h2 class="headline" id="h-2"><span style="top:120px">FEEDING </span><span style="top:181.74px">A CONTINENT.</span></h2>
@@ -270,6 +285,9 @@ img.bg.failed{opacity:0}
           <p class="ftext"><span>Mixed-product containers, private label </span><span>on request, steady monthly supply </span><span>for wholesalers and supermarket chains.</span></p>
         </div>
       </section>
+      </div>
+      <div class="slide" data-i="3">
+      <div class="layer" data-i="3"><img class="bg" data-src="/media/3-build.jpg" alt="Building materials" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="3" aria-labelledby="h-3">
         <p class="eyebrow"><span>03 — BUILDING MATERIALS</span></p>
         <h2 class="headline" id="h-3"><span style="top:120px">BUILT </span><span style="top:181.74px">TO LAST.</span></h2>
@@ -285,6 +303,9 @@ img.bg.failed{opacity:0}
           <p class="ftext"><span>Bulk or bagged cement, steel by the tonne </span><span>and scheduled deliveries for contractors </span><span>and public works.</span></p>
         </div>
       </section>
+      </div>
+      <div class="slide" data-i="4">
+      <div class="layer" data-i="4"><img class="bg" data-src="/media/4-chem.jpg" alt="Chemicals and fertilisers" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="4" aria-labelledby="h-4">
         <p class="eyebrow"><span>04 — CHEMICALS &amp; FERTILISERS</span></p>
         <h2 class="headline" id="h-4"><span style="top:100px">POWERING </span><span style="top:161.74px">AFRICAN </span><span style="top:223.48px">FARMS.</span></h2>
@@ -300,6 +321,9 @@ img.bg.failed{opacity:0}
           <p class="ftext"><span>Safety data sheets, inspection certificates </span><span>and dangerous-goods handling </span><span>on every consignment.</span></p>
         </div>
       </section>
+      </div>
+      <div class="slide" data-i="5">
+      <div class="layer" data-i="5"><img class="bg" data-src="https://images.pexels.com/photos/31019572/pexels-photo-31019572.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="Household appliances" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="5" aria-labelledby="h-5">
         <p class="eyebrow"><span>05 — HOUSEHOLD &amp; ELECTRONICS</span></p>
         <h2 class="headline" id="h-5"><span style="top:120px">MADE IN </span><span style="top:181.74px">ALGERIA.</span></h2>
@@ -315,6 +339,9 @@ img.bg.failed{opacity:0}
           <p class="ftext"><span>Original packaging, warranty documents </span><span>and spare-parts supply </span><span>for retail chains.</span></p>
         </div>
       </section>
+      </div>
+      <div class="slide" data-i="6">
+      <div class="layer" data-i="6"><img class="bg" data-src="/media/6-pharma.jpg" alt="Pharmaceuticals and cosmetics" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="6" aria-labelledby="h-6">
         <p class="eyebrow"><span>06 — PHARMA &amp; COSMETICS</span></p>
         <h2 class="headline" id="h-6"><span style="top:120px">CARE, </span><span style="top:181.74px">CERTIFIED.</span></h2>
@@ -330,6 +357,9 @@ img.bg.failed{opacity:0}
           <p class="ftext"><span>Product registration support per country, </span><span>temperature-controlled freight </span><span>and batch traceability.</span></p>
         </div>
       </section>
+      </div>
+      <div class="slide" data-i="7">
+      <div class="layer" data-i="7"><img class="bg" data-src="/media/7-port.jpg" alt="Export and shipping" decoding="async"><div class="tint"></div><div class="tint-strong"></div></div>
       <section class="stage" data-i="7" aria-labelledby="h-7">
         <p class="eyebrow"><span>07 — START AN ORDER</span></p>
         <h2 class="headline" id="h-7"><span style="top:100px">YOUR NEXT </span><span style="top:161.74px">CONTAINER </span><span style="top:223.48px">STARTS HERE.</span></h2>
@@ -345,157 +375,151 @@ img.bg.failed{opacity:0}
           <h3 class="ftitle"><span>Talk to </span><span>our team</span></h3>
           <p class="ftext"><span>WhatsApp, phone or email, </span><span>in Arabic, French or English. </span><span>Algiers, Algeria.</span></p>
         </div>
-        <p class="foot">LAREF EXPORT SARL · ALGIERS, ALGERIA</p>
       </section>
-    </main>
-    <nav class="rail" aria-label="Scenes">
-      <button type="button" data-i="0" aria-label="Scene 1: Hero"></button>
-      <button type="button" data-i="1" aria-label="Scene 2: Dates and desert produce"></button>
-      <button type="button" data-i="2" aria-label="Scene 3: Food staples"></button>
-      <button type="button" data-i="3" aria-label="Scene 4: Building materials"></button>
-      <button type="button" data-i="4" aria-label="Scene 5: Chemicals and fertilisers"></button>
-      <button type="button" data-i="5" aria-label="Scene 6: Household and electronics"></button>
-      <button type="button" data-i="6" aria-label="Scene 7: Pharma and cosmetics"></button>
-      <button type="button" data-i="7" aria-label="Scene 8: Start an order"></button>
+      </div>
+    <nav class="dots" aria-label="Scenes">
+      <button type="button" aria-label="Dates"></button>
+      <button type="button" aria-label="Food staples"></button>
+      <button type="button" aria-label="Building materials"></button>
+      <button type="button" aria-label="Chemicals"></button>
+      <button type="button" aria-label="Household"></button>
+      <button type="button" aria-label="Pharma"></button>
+      <button type="button" aria-label="Start an order"></button>
     </nav>
-</div>
+  </section>
 
-<div class="scroller" aria-hidden="true">
-    <div class="spacer"></div>
-    <div class="spacer"></div>
-    <div class="spacer"></div>
-    <div class="spacer"></div>
-    <div class="spacer"></div>
-    <div class="spacer"></div>
-    <div class="spacer"></div>
-    <div class="spacer"></div>
-</div>
-
+  <!-- 3: ordinary scrolling -->
+  <section class="more" id="more">
+    <div class="more-in">
+      <h2>What we supply</h2>
+      <article class="row"><img src="/media/1-dates.jpg" alt="Dates and desert produce" loading="lazy" decoding="async"><div><h3>01 — DATES &amp; DESERT PRODUCE</h3><div class="cols"><div><h4>Deglet Nour and more</h4><p>Premium Deglet Nour, Ghars and Degla Beida from the oases of Biskra and El Oued, graded, packed and ready for export.</p></div><div><h4>How we ship it</h4><p>Bulk cartons of 5–10 kg or retail boxes. Reefer containers by sea, refrigerated trucks to the Sahel.</p></div></div></div></article>
+      <article class="row"><img src="/media/2-food.jpg" alt="Food staples" loading="lazy" decoding="async"><div><h3>02 — FOOD STAPLES</h3><div class="cols"><div><h4>The pantry, by the container</h4><p>Pasta, semolina, couscous, flour, sugar, olive oil, tomato paste, dairy and biscuits from certified Algerian mills and plants.</p></div><div><h4>Built for distributors</h4><p>Mixed-product containers, private label on request, steady monthly supply for wholesalers and supermarket chains.</p></div></div></div></article>
+      <article class="row"><img src="/media/3-build.jpg" alt="Building materials" loading="lazy" decoding="async"><div><h3>03 — BUILDING MATERIALS</h3><div class="cols"><div><h4>From the kiln to the site</h4><p>Cement, clinker, rebar, ceramic tiles, glass and PVC pipe from Algeria's largest producers.</p></div><div><h4>Project supply</h4><p>Bulk or bagged cement, steel by the tonne and scheduled deliveries for contractors and public works.</p></div></div></div></article>
+      <article class="row"><img src="/media/4-chem.jpg" alt="Chemicals and fertilisers" loading="lazy" decoding="async"><div><h3>04 — CHEMICALS &amp; FERTILISERS</h3><div class="cols"><div><h4>Industrial grade</h4><p>Urea and nitrogen fertilisers, detergents and paints from Algeria's petrochemical hubs, in bulk or big bags.</p></div><div><h4>Compliant by design</h4><p>Safety data sheets, inspection certificates and dangerous-goods handling on every consignment.</p></div></div></div></article>
+      <article class="row"><img src="https://images.pexels.com/photos/31019572/pexels-photo-31019572.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="Household appliances" loading="lazy" decoding="async"><div><h3>05 — HOUSEHOLD &amp; ELECTRONICS</h3><div class="cols"><div><h4>Home and comfort</h4><p>Refrigerators, TVs, air conditioners, household plastics and furniture from Algerian manufacturers.</p></div><div><h4>Retail ready</h4><p>Original packaging, warranty documents and spare-parts supply for retail chains.</p></div></div></div></article>
+      <article class="row"><img src="/media/6-pharma.jpg" alt="Pharmaceuticals and cosmetics" loading="lazy" decoding="async"><div><h3>06 — PHARMA &amp; COSMETICS</h3><div class="cols"><div><h4>Health and hygiene</h4><p>Generic medicines, hygiene products and cosmetics from licensed Algerian laboratories.</p></div><div><h4>Licensed supply</h4><p>Product registration support per country, temperature-controlled freight and batch traceability.</p></div></div></div></article>
+      <div class="order">
+        <h2>Your next container starts here.</h2>
+        <a class="btn" href="mailto:contact@laref-export.com?subject=Quote%20request">REQUEST A QUOTE</a>
+      </div>
+      <footer>LAREF EXPORT SARL · ALGIERS, ALGERIA</footer>
+    </div>
+  </section>
+</main>
 <script>
 (function () {
   "use strict";
-  var layers = [].slice.call(document.querySelectorAll(".layer"));
-  var stages = [].slice.call(document.querySelectorAll(".stage"));
-  var dots = [].slice.call(document.querySelectorAll(".rail button"));
-  var spacer = document.querySelector(".spacer");
-  var video = document.querySelector("video.bg");
-  var cue = document.querySelector(".cue");
+  var intro = document.getElementById("intro");
+  var scenes = document.getElementById("scenes");
+  var more = document.getElementById("more");
+  var slides = [].slice.call(scenes.querySelectorAll(".slide"));
+  var dots = [].slice.call(scenes.querySelectorAll(".dots button"));
+  var heroStage = intro.querySelector(".stage");
+  var video = intro.querySelector("video");
+  var cue = intro.querySelector(".cue");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var phone = window.matchMedia("(max-width: 609px)");
-  var LAST = stages.length - 1;
-  var vh = 1, ticking = false, videoOn = true;
 
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
-  function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
-
-  // one scroll "page" is one spacer: stable while mobile toolbars show and hide
-  function measure() { vh = spacer.offsetHeight || window.innerHeight; }
+  function stageOf(k) { return slides[k].querySelector(".stage"); }
 
   document.querySelectorAll("img.bg").forEach(function (img) {
     img.addEventListener("error", function () { img.classList.add("failed"); });
-    if (img.complete && img.getAttribute("src") && !img.naturalWidth) img.classList.add("failed");
   });
-
   function load(k) {
-    var img = layers[k] && layers[k].querySelector("img[data-src]");
+    var img = slides[(k + slides.length) % slides.length].querySelector("img[data-src]");
     if (!img) return;
     img.src = img.getAttribute("data-src");
     img.removeAttribute("data-src");
   }
 
-  function style(el, visible, z, opacity, transform, filter, mask) {
-    var s = el.style;
-    s.visibility = visible ? "visible" : "hidden";
-    s.zIndex = z; s.opacity = opacity; s.transform = transform; s.filter = filter;
-    s.maskImage = mask; s.webkitMaskImage = mask;
-  }
+  /* ---------- sideways slides ---------- */
+  var DWELL = 6000;
+  var current = 0, timer = 0, tidy = 0, seen = false, holding = false;
 
-  function paintLayers(i, p) {
-    var soft = phone.matches ? 45 : 35;
-    layers.forEach(function (el, k) {
-      el.classList.toggle("moving", p > 0 && (k === i || k === i + 1));
-      if (k === i) {
-        if (reduced.matches) style(el, true, 1, 1, "", "", "");
-        else style(el, true, 1, 1, p ? "scale(" + (1 + 0.06 * p) + ")" : "", p ? "brightness(" + (1 - 0.25 * p) + ")" : "", "");
-      } else if (k === i + 1 && p > 0) {
-        if (reduced.matches) { style(el, true, 2, p, "", "", ""); return; }
-        var e = smoothstep(0, 0.85, p);
-        var w = p * (100 + soft) + "%";   // ends fully opaque at p = 1
-        el.style.setProperty("--w", w);
-        style(el, true, 2, e, "scale(" + (1.08 - 0.08 * e) + ")", "",
-          "linear-gradient(to top, #000 calc(var(--w) - " + soft + "%), transparent var(--w))");
-      } else {
-        style(el, false, 0, 1, "", "", "");
-      }
-    });
-  }
-
-  function stage(el, visible, o, ty) {
-    el.style.visibility = visible ? "visible" : "hidden";
-    el.setAttribute("aria-hidden", visible ? "false" : "true");
-    el.style.setProperty("--o", o);
-    el.style.setProperty("--ty", ty + "px");
-    el.classList.toggle("gone", o === 0);
-  }
-
-  function paintStages(i, p) {
-    var current = p < 0.5 ? i : i + 1;
-    stages.forEach(function (el, k) {
-      if (reduced.matches) {
-        stage(el, k === current, 1, 0);
-        el.classList.toggle("is-active", k === current);
-      } else if (k === i) {                       // outgoing (or resting)
-        var f = clamp(p / 0.35, 0, 1);
-        stage(el, true, 1 - f, -14 * f);
-        if (p < 0.35) el.classList.add("is-active");
-        else if (p >= 0.62) el.classList.remove("is-active");
-      } else if (k === i + 1 && p > 0) {          // incoming
-        stage(el, true, 1, 0);
-        el.classList.toggle("is-active", p >= 0.62);
-      } else {
-        stage(el, false, 1, 0);
-        el.classList.remove("is-active");
-      }
-    });
+  function mark() {
     dots.forEach(function (d, k) {
       if (k === current) d.setAttribute("aria-current", "true");
       else d.removeAttribute("aria-current");
     });
+    slides.forEach(function (s, k) { s.setAttribute("aria-hidden", k === current ? "false" : "true"); });
   }
-
-  function update() {
-    ticking = false;
-    var t = clamp(window.scrollY / vh, 0, LAST);
-    if (Math.abs(t - Math.round(t)) < 0.002) t = Math.round(t);
-    var i = Math.floor(t), p = t - i;
-
-    load(i); load(i + 1);
-    paintLayers(i, p);
-    paintStages(i, p);
-    cue.classList.toggle("off", window.scrollY > 0.04 * vh);
-
-    var wantVideo = i === 0;
-    if (wantVideo !== videoOn) {
-      videoOn = wantVideo;
-      if (wantVideo) play(); else video.pause();
+  function rest(el) {
+    el.classList.remove("on", "anim");
+    el.style.transform = "";
+    el.querySelector(".stage").classList.remove("is-active");
+  }
+  function show(n, dir) {
+    n = (n + slides.length) % slides.length;
+    if (n === current) return;
+    var from = slides[current], to = slides[n];
+    clearTimeout(tidy);
+    slides.forEach(function (s) { if (s !== from) rest(s); });
+    load(n); load(n + 1); load(n - 1);
+    from.classList.remove("anim");
+    from.style.transform = "";
+    to.style.transform = "translateX(" + dir * 100 + "%)";
+    to.classList.add("on");
+    if (!reduced.matches) {
+      void to.offsetWidth;                       // apply the start position before moving
+      from.classList.add("anim");
+      to.classList.add("anim");
     }
+    from.style.transform = "translateX(" + -dir * 100 + "%)";
+    to.style.transform = "translateX(0)";
+    current = n;
+    stageOf(n).classList.add("is-active");
+    mark();
+    tidy = setTimeout(function () { rest(from); }, reduced.matches ? 0 : 850);
+    schedule();
   }
+  function schedule() {
+    clearTimeout(timer);
+    if (!seen || holding || reduced.matches || document.hidden) return;
+    timer = setTimeout(function () {
+      if (scenes.querySelector(".btn:hover, .btn:focus")) schedule();   // let people use the button
+      else show(current + 1, 1);
+    }, DWELL);
+  }
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k, k > current ? 1 : -1); }); });
+  scenes.addEventListener("pointerdown", function () { holding = true; clearTimeout(timer); });
+  ["pointerup", "pointercancel"].forEach(function (t) {
+    window.addEventListener(t, function () { if (holding) { holding = false; schedule(); } });
+  });
+  document.addEventListener("visibilitychange", schedule);
+
+  new IntersectionObserver(function (e) {
+    var r = e[e.length - 1].intersectionRatio;
+    if (r >= 0.6) {
+      if (!seen) { seen = true; load(0); load(1); stageOf(current).classList.add("is-active"); schedule(); }
+    } else {
+      seen = false; clearTimeout(timer);
+      if (r === 0) stageOf(current).classList.remove("is-active");
+    }
+  }, { threshold: [0, 0.6] }).observe(scenes);
 
   function play() { var r = video.play(); if (r) r.catch(function () {}); }
+  new IntersectionObserver(function (e) {
+    if (e[e.length - 1].isIntersecting) play(); else video.pause();
+  }).observe(intro);
 
-  function request() {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  /* ---------- up and down: one gesture per screen, then free scrolling ---------- */
+  var DURATION = 750, QUIET = 200;
+  var moving = 0, page = 0, lastWheel = 0, ownsWheel = false, settle = 0, touch = null;
+
+  function tops() { return [0, scenes.offsetTop, more.offsetTop]; }
+  function nearest() {
+    var y = window.scrollY, t = tops(), best = 0;
+    t.forEach(function (v, k) { if (Math.abs(v - y) < Math.abs(t[best] - y)) best = k; });
+    return best;
   }
-
-  /* ---------- one gesture = one whole page, never resting in between ---------- */
-  var DURATION = 750;     // ms for a page change
-  var QUIET = 200;        // a wheel / trackpad gesture ends after this much silence
-  var page = 0, moving = 0, lastWheel = 0, startX = 0, startY = null, settle = 0;
-
+  function stepping(dir) {          // true while scrolling is one screen at a time
+    var y = window.scrollY, b = more.offsetTop;
+    return y < b - 2 || (y <= b + 2 && dir < 0);
+  }
   function go(k) {
-    page = clamp(k, 0, LAST);
+    page = clamp(k, 0, 2);
     cancelAnimationFrame(moving);
-    var from = window.scrollY, to = page * vh, began = 0;
+    var from = window.scrollY, to = tops()[page], began = 0;
     if (reduced.matches || Math.abs(to - from) < 2) { moving = 0; window.scrollTo(0, to); return; }
     moving = requestAnimationFrame(function tick(now) {
       began = began || now;
@@ -505,70 +529,106 @@ img.bg.failed{opacity:0}
       moving = x < 1 ? requestAnimationFrame(tick) : 0;
     });
   }
-  function turn(dir) { if (!moving) go(page + dir); }
+  function turn(dir) { if (!moving) go(nearest() + dir); }
+  function inScenes() { return Math.abs(window.scrollY - scenes.offsetTop) < 3; }
 
   window.addEventListener("wheel", function (e) {
-    if (e.ctrlKey) return;                      // keep pinch / ctrl zoom
-    e.preventDefault();
-    if (Math.abs(e.deltaY) < 4) return;
+    if (e.ctrlKey) return;
     var fresh = e.timeStamp - lastWheel > QUIET;
     lastWheel = e.timeStamp;
-    if (fresh) turn(e.deltaY > 0 ? 1 : -1);     // momentum after a flick is ignored
-  }, { passive: false });
-
-  window.addEventListener("touchstart", function (e) {
-    if (e.touches.length !== 1) { startY = null; return; }
-    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
-  }, { passive: true });
-  window.addEventListener("touchmove", function (e) {
-    if (e.touches.length !== 1) return;         // keep pinch zoom
-    if (e.cancelable) e.preventDefault();
-    if (startY === null) return;
-    var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
-    if (Math.abs(dy) > 24 && Math.abs(dy) > Math.abs(dx)) {
-      startY = null;                            // one page per swipe
-      turn(dy < 0 ? 1 : -1);
+    var sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    var d = sideways ? e.deltaX : e.deltaY, dir = d > 0 ? 1 : -1;
+    if (sideways) {
+      if (!inScenes()) return;
+      e.preventDefault();
+      if (fresh && Math.abs(d) >= 4) show(current + dir, dir);
+      return;
+    }
+    if (moving || (!fresh && ownsWheel)) { e.preventDefault(); return; }
+    if (stepping(dir)) {
+      e.preventDefault();
+      if (Math.abs(d) < 4) return;
+      ownsWheel = true;
+      turn(dir);
+    } else {
+      ownsWheel = false;
+      var b = more.offsetTop, px = e.deltaMode === 1 ? d * 16 : d;
+      if (dir < 0 && window.scrollY + px < b) {   // stop at the top of the free page
+        e.preventDefault();
+        window.scrollTo(0, b);
+        ownsWheel = true;
+      }
     }
   }, { passive: false });
 
-  dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
+  window.addEventListener("touchstart", function (e) {
+    touch = e.touches.length === 1
+      ? { x: e.touches[0].clientX, y: e.touches[0].clientY, mode: "", done: false }
+      : null;
+  }, { passive: true });
+  window.addEventListener("touchmove", function (e) {
+    if (!touch || e.touches.length !== 1) return;
+    var dx = e.touches[0].clientX - touch.x, dy = e.touches[0].clientY - touch.y;
+    if (!touch.mode) {
+      if (Math.abs(dx) < 4 && Math.abs(dy) < 4) {
+        if (e.cancelable && stepping(dy > 0 ? -1 : 1)) e.preventDefault();
+        return;
+      }
+      if (Math.abs(dx) > Math.abs(dy) && inScenes()) touch.mode = "side";
+      else touch.mode = stepping(dy < 0 ? 1 : -1) ? "step" : "free";
+    }
+    if (touch.mode === "free") return;
+    if (e.cancelable) e.preventDefault();
+    if (touch.done) return;
+    if (touch.mode === "side" && Math.abs(dx) > 40) {
+      touch.done = true;
+      show(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    } else if (touch.mode === "step" && Math.abs(dy) > 24) {
+      touch.done = true;
+      turn(dy < 0 ? 1 : -1);
+    }
+  }, { passive: false });
+  ["touchend", "touchcancel"].forEach(function (t) {
+    window.addEventListener(t, function () { touch = null; onScroll(); }, { passive: true });
+  });
 
   window.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && inScenes()) {
+      var side = e.key === "ArrowRight" ? 1 : -1;
+      e.preventDefault(); show(current + side, side); return;
+    }
     var dir = 0;
     if (e.key === "ArrowDown" || e.key === "PageDown") dir = 1;
     else if (e.key === "ArrowUp" || e.key === "PageUp") dir = -1;
     else if (e.key === " " && !/^(A|BUTTON)$/.test(e.target.tagName)) dir = e.shiftKey ? -1 : 1;
-    if (dir) { e.preventDefault(); turn(dir); }
+    if (dir && (moving || stepping(dir))) { e.preventDefault(); turn(dir); }
   });
 
-  // anything else that scrolls (assistive tech, find in page) also lands on a whole page
-  window.addEventListener("scroll", function () {
+  // never come to rest between two of the full screens
+  function onScroll() {
+    cue.classList.toggle("off", window.scrollY > 0.04 * intro.offsetHeight);
     clearTimeout(settle);
-    if (moving) return;
     settle = setTimeout(function () {
-      if (moving) return;
-      var t = window.scrollY / vh, d = t - page;
-      if (Math.abs(d) > 0.002) go(Math.abs(d) < 1 ? page + (d > 0 ? 1 : -1) : Math.round(t));
+      if (moving || touch) return;
+      var y = window.scrollY;
+      if (y > 2 && y < more.offsetTop - 2) go(nearest());
+      else page = nearest();
     }, 150);
-  }, { passive: true });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
 
   function resize() {
-    measure();
-    cancelAnimationFrame(moving); moving = 0;
-    window.scrollTo(0, page * vh);
-    request();
+    document.documentElement.style.setProperty("--s", Math.min(intro.offsetHeight / 800, intro.offsetWidth / 716));
+    if (page < 2 && window.scrollY < more.offsetTop) window.scrollTo(0, tops()[page]);
   }
-  window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", resize);
-  if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
-  if (reduced.addEventListener) reduced.addEventListener("change", request);
 
-  measure();
-  page = clamp(Math.round(window.scrollY / vh), 0, LAST);
-  window.scrollTo(0, page * vh);
-  update();
-  if (videoOn) play();
+  resize();
+  page = nearest();
+  mark();
+  heroStage.classList.add("is-active");
+  onScroll();
 })();
 </script>
 </body>
