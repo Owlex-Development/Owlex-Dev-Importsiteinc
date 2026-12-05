@@ -16,7 +16,7 @@
   src:local("Oswald"),local("Barlow Condensed"),local("Arial Narrow")}
 
 :root{--cream:#F7F5EF;--white:#F9F9F9;--ink:rgba(255,255,255,.88);--accent:#D6523A;--bg:#0a0b0c;
-  --s:min(100vh / 800, 100vw / 716)}
+  --s:1}  /* set by script: min(height / 800, width / 716) */
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:auto}
 html{background:var(--bg);scroll-snap-type:y proximity;scrollbar-width:none}
@@ -384,7 +384,11 @@ img.bg.failed{opacity:0}
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 
   // one scroll "page" is one spacer: stable while mobile toolbars show and hide
-  function measure() { vh = spacer.offsetHeight || window.innerHeight; }
+  function measure() {
+    vh = spacer.offsetHeight || window.innerHeight;
+    var frame = layers[0];
+    document.documentElement.style.setProperty("--s", Math.min(frame.offsetHeight / 800, frame.offsetWidth / 716));
+  }
 
   document.querySelectorAll("img.bg").forEach(function (img) {
     img.addEventListener("error", function () { img.classList.add("failed"); });
