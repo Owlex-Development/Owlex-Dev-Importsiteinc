@@ -19,13 +19,13 @@
   --s:min(100vh / 800, 100vw / 716)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:auto}
-html{background:var(--bg);scroll-snap-type:y proximity;scrollbar-width:none}
+html{background:var(--bg);overscroll-behavior:none;scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
 body{margin:0;background:var(--bg);color:var(--white);font-family:UI,system-ui,sans-serif;
   font-kerning:none;font-variant-ligatures:none;font-feature-settings:normal;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
 
-.scroller .spacer{height:100vh;height:100lvh;scroll-snap-align:start}
+.scroller .spacer{height:100vh;height:100lvh}
 .frame{position:fixed;inset:0;overflow:hidden;background:var(--bg);pointer-events:none}
 .layers,.stages{position:absolute;inset:0}
 .layers{isolation:isolate}
@@ -476,26 +476,86 @@ img.bg.failed{opacity:0}
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }
 
+  /* ---------- one gesture = one whole page, never resting in between ---------- */
+  var DURATION = 750;     // ms for a page change
+  var QUIET = 200;        // a wheel / trackpad gesture ends after this much silence
+  var page = 0, moving = 0, lastWheel = 0, startX = 0, startY = null, settle = 0;
+
   function go(k) {
-    window.scrollTo({ top: clamp(k, 0, LAST) * vh, behavior: reduced.matches ? "auto" : "smooth" });
+    page = clamp(k, 0, LAST);
+    cancelAnimationFrame(moving);
+    var from = window.scrollY, to = page * vh, began = 0;
+    if (reduced.matches || Math.abs(to - from) < 2) { moving = 0; window.scrollTo(0, to); return; }
+    moving = requestAnimationFrame(function tick(now) {
+      began = began || now;
+      var x = clamp((now - began) / DURATION, 0, 1);
+      var e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      window.scrollTo(0, from + (to - from) * e);
+      moving = x < 1 ? requestAnimationFrame(tick) : 0;
+    });
   }
+  function turn(dir) { if (!moving) go(page + dir); }
+
+  window.addEventListener("wheel", function (e) {
+    if (e.ctrlKey) return;                      // keep pinch / ctrl zoom
+    e.preventDefault();
+    if (Math.abs(e.deltaY) < 4) return;
+    var fresh = e.timeStamp - lastWheel > QUIET;
+    lastWheel = e.timeStamp;
+    if (fresh) turn(e.deltaY > 0 ? 1 : -1);     // momentum after a flick is ignored
+  }, { passive: false });
+
+  window.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) { startY = null; return; }
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener("touchmove", function (e) {
+    if (e.touches.length !== 1) return;         // keep pinch zoom
+    if (e.cancelable) e.preventDefault();
+    if (startY === null) return;
+    var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+    if (Math.abs(dy) > 24 && Math.abs(dy) > Math.abs(dx)) {
+      startY = null;                            // one page per swipe
+      turn(dy < 0 ? 1 : -1);
+    }
+  }, { passive: false });
 
   dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
 
   window.addEventListener("keydown", function (e) {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    var t = window.scrollY / vh;
-    if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); go(Math.floor(t + 0.01) + 1); }
-    else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); go(Math.ceil(t - 0.01) - 1); }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var dir = 0;
+    if (e.key === "ArrowDown" || e.key === "PageDown") dir = 1;
+    else if (e.key === "ArrowUp" || e.key === "PageUp") dir = -1;
+    else if (e.key === " " && !/^(A|BUTTON)$/.test(e.target.tagName)) dir = e.shiftKey ? -1 : 1;
+    if (dir) { e.preventDefault(); turn(dir); }
   });
 
-  function resize() { measure(); request(); }
+  // anything else that scrolls (assistive tech, find in page) also lands on a whole page
+  window.addEventListener("scroll", function () {
+    clearTimeout(settle);
+    if (moving) return;
+    settle = setTimeout(function () {
+      if (moving) return;
+      var t = window.scrollY / vh, d = t - page;
+      if (Math.abs(d) > 0.002) go(Math.abs(d) < 1 ? page + (d > 0 ? 1 : -1) : Math.round(t));
+    }, 150);
+  }, { passive: true });
+
+  function resize() {
+    measure();
+    cancelAnimationFrame(moving); moving = 0;
+    window.scrollTo(0, page * vh);
+    request();
+  }
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", resize);
   if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
   if (reduced.addEventListener) reduced.addEventListener("change", request);
 
   measure();
+  page = clamp(Math.round(window.scrollY / vh), 0, LAST);
+  window.scrollTo(0, page * vh);
   update();
   if (videoOn) play();
 })();
